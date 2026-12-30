@@ -7,8 +7,7 @@ import com.bitebox.repository.RestaurantRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -24,15 +23,16 @@ public class RestaurantController {
     }
 
     @GetMapping
-    public List<Restaurant> listRestaurants(
+    public Map<String, Object> listRestaurants(
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String cuisine,
             @RequestParam(required = false) String search,
-            @RequestParam(required = false) Boolean pureVeg) {
+            @RequestParam(required = false) Boolean pureVeg,
+            @RequestParam(required = false, defaultValue = "relevance") String sortBy,
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "24") int size) {
 
-        List<Restaurant> all = restaurantRepository.findByActiveTrueOrderByRatingDesc();
-
-        return all.stream()
+        List<Restaurant> filtered = restaurantRepository.findByActiveTrueOrderByRatingDesc().stream()
                 .filter(r -> city == null || city.isBlank() || city.equalsIgnoreCase("All India")
                         || r.getCity().equalsIgnoreCase(city.trim()))
                 .filter(r -> cuisine == null || cuisine.isBlank() || cuisine.equalsIgnoreCase("All")
@@ -40,9 +40,31 @@ public class RestaurantController {
                 .filter(r -> search == null || search.isBlank()
                         || r.getName().toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT))
                         || r.getCuisineType().toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT))
+                        || (r.getArea() != null && r.getArea().toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT)))
                         || r.getCity().toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT)))
                 .filter(r -> pureVeg == null || !pureVeg || r.isPureVeg())
                 .collect(Collectors.toList());
+
+        Comparator<Restaurant> comparator = switch (sortBy) {
+            case "deliveryTime" -> Comparator.comparing(Restaurant::getDeliveryTime);
+            case "costLow" -> Comparator.comparing(Restaurant::getCostForTwo);
+            case "costHigh" -> Comparator.comparing(Restaurant::getCostForTwo).reversed();
+            case "rating" -> Comparator.comparing(Restaurant::getRating).reversed();
+            default -> Comparator.comparing(Restaurant::isFeatured).reversed().thenComparing(Restaurant::getRating).reversed();
+        };
+        filtered.sort(comparator);
+
+        int total = filtered.size();
+        int from = Math.min(page * size, total);
+        int to = Math.min(from + size, total);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("content", filtered.subList(from, to));
+        response.put("totalElements", total);
+        response.put("page", page);
+        response.put("size", size);
+        response.put("hasMore", to < total);
+        return response;
     }
 
     @GetMapping("/cities")

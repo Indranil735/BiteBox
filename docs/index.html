@@ -3,32 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BiteBox — India's Premier Food Delivery</title>
+    <title>BiteBox — India's Smart Food Delivery Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Sticky Top Navbar (Swiggy/Zomato Style) -->
+    <!-- Swiggy / Zomato Style Sticky Header -->
     <header class="navbar">
         <div class="nav-inner">
             <div class="nav-left">
-                <a href="#" class="brand" onclick="showHome(); return false;">
-                    <span class="brand-icon">🍱</span>
+                <a href="#" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+                    <span class="brand-logo">B</span>
                     <span class="brand-text">Bite<span>Box</span></span>
                 </a>
-                <div class="city-picker">
-                    <span class="pin">📍</span>
-                    <select id="citySelect" aria-label="Select Indian City">
-                        <option value="All India">All India</option>
-                    </select>
+
+                <div class="location-box" title="Auto-detected or choose your Indian city">
+                    <button class="gps-btn" onclick="detectUserLocation(true)" title="Auto-detect my GPS location">📍</button>
+                    <div class="loc-meta">
+                        <span class="loc-label" id="detectedLocLabel">Detecting location...</span>
+                        <select id="citySelect" aria-label="Select Indian City">
+                            <option value="All India">All India (840+ Restaurants)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
             <div class="nav-search">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="navSearchInput" placeholder="Search for biryani, dosa, Karim's, Mumbai..." />
+                <span>🔍</span>
+                <input type="text" id="navSearchInput" placeholder="Search for 'Meghana Biryani', 'Dosa', 'Indiranagar'..." />
             </div>
 
             <div class="nav-actions">
@@ -36,14 +40,14 @@
                 <button class="nav-btn" onclick="openOrdersModal()">🛵 Orders</button>
                 <button class="nav-btn" id="authBtn" onclick="openAuthModal()">👤 Sign In</button>
                 <button class="cart-pill" onclick="openCartDrawer()">
-                    <span>🛒 Cart</span>
+                    <span>🛒</span>
                     <span class="cart-badge" id="cartCount">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Cinematic Video Background Hero -->
+    <!-- Cinematic Video Hero -->
     <section class="hero">
         <video class="hero-video" autoplay muted loop playsinline
                poster="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1600&q=80">
@@ -51,47 +55,161 @@
         </video>
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div class="hero-pill">🇮🇳 Delivering across 8+ iconic Indian food cities</div>
-            <h1>Craving Authentic <span>Indian Flavours?</span></h1>
-            <p>From Hyderabadi Dum Biryani to Bengaluru Benne Dosa &amp; Old Delhi Kebabs — hot, fresh, and delivered in minutes.</p>
-            <div class="hero-search-box">
-                <input type="text" id="heroSearchInput" placeholder="Search restaurants, dishes, or cities (e.g. Biryani, Bengaluru)..." />
-                <button onclick="applyHeroSearch()">Find Food</button>
+            <div class="hero-pill">
+                <span class="pulse-dot"></span>
+                <span id="heroLocationBadge">Delivering across 840+ Indian Restaurants in 8 Cities</span>
             </div>
+            <h1>Order Food Online Across <span>India's Best Kitchens</span></h1>
+            <p>Inspired by Swiggy &amp; Zomato — built with Spring Boot, Hibernate JPA &amp; MySQL. Instant GPS city matching, live order tracking &amp; curated Indian flavours.</p>
+
+            <div class="hero-search-box">
+                <input type="text" id="heroSearchInput" placeholder="Search biryani, masala dosa, area, or restaurant..." />
+                <button onclick="applyHeroSearch()">Search Food</button>
+            </div>
+
             <div class="hero-cities" id="heroCityChips"></div>
         </div>
     </section>
 
-    <!-- Main Content -->
     <main class="container">
-        <!-- Cuisine Filter Carousel ("What's on your mind?") -->
-        <section class="cuisine-section">
+        <!-- Swiggy Style Visual Food Category Carousel -->
+        <section class="mind-section">
             <div class="section-header">
                 <h2>What's on your mind?</h2>
-                <label class="veg-toggle">
-                    <input type="checkbox" id="pureVegToggle">
-                    <span class="toggle-slider"></span>
-                    <span class="veg-label">Pure Veg Only</span>
-                </label>
+                <span class="sub-hint">Tap a dish category to filter</span>
             </div>
-            <div class="cuisine-chips" id="cuisineChips">
-                <button class="chip active" data-cuisine="All">🍽️ All Cuisines</button>
-                <button class="chip" data-cuisine="Biryani">🍛 Biryani</button>
-                <button class="chip" data-cuisine="South Indian">🥞 South Indian</button>
-                <button class="chip" data-cuisine="North Indian">🍲 North Indian</button>
-                <button class="chip" data-cuisine="Mughlai">🍢 Mughlai</button>
-                <button class="chip" data-cuisine="Street Food">🥪 Street Food</button>
-                <button class="chip" data-cuisine="Desserts">🍮 Desserts</button>
+            <div class="mind-grid" id="mindGrid">
+                <button class="mind-card active" data-cuisine="All">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=300&q=80" alt="All">
+                    <span>All Cuisines</span>
+                </button>
+                <button class="mind-card" data-cuisine="Biryani">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80" alt="Biryani">
+                    <span>Biryani</span>
+                </button>
+                <button class="mind-card" data-cuisine="South Indian">
+                    <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=300&q=80" alt="Dosa">
+                    <span>South Indian</span>
+                </button>
+                <button class="mind-card" data-cuisine="North Indian">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=300&q=80" alt="North Indian">
+                    <span>North Indian</span>
+                </button>
+                <button class="mind-card" data-cuisine="Mughlai">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=80" alt="Mughlai">
+                    <span>Mughlai</span>
+                </button>
+                <button class="mind-card" data-cuisine="Street Food">
+                    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=300&q=80" alt="Street Food">
+                    <span>Street Food</span>
+                </button>
+                <button class="mind-card" data-cuisine="Burgers">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="Burgers">
+                    <span>Burgers</span>
+                </button>
+                <button class="mind-card" data-cuisine="Rolls">
+                    <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80" alt="Rolls">
+                    <span>Rolls</span>
+                </button>
+                <button class="mind-card" data-cuisine="Desserts">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80" alt="Desserts">
+                    <span>Desserts</span>
+                </button>
+                <button class="mind-card" data-cuisine="Chai">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80" alt="Chai">
+                    <span>Chai &amp; Coffee</span>
+                </button>
             </div>
         </section>
 
-        <!-- Restaurants Grid -->
-        <section class="restaurants-section">
-            <div class="section-header">
-                <h2 id="restaurantsHeading">Top Restaurants in India</h2>
-                <span class="result-count" id="resultCount">Loading...</span>
+        <!-- Flash Deals & Offers Strip -->
+        <section class="offers-strip">
+            <div class="offer-card orange">
+                <div>
+                    <span class="offer-tag">WELCOME OFFER</span>
+                    <h3>Flat ₹120 OFF</h3>
+                    <p>On your first BiteBox order above ₹299. Code: <strong>BITE120</strong></p>
+                </div>
+                <span class="offer-emoji">🎉</span>
             </div>
+            <div class="offer-card dark">
+                <div>
+                    <span class="offer-tag">BITEBOX ONE</span>
+                    <h3>Free Delivery</h3>
+                    <p>Zero delivery fee on all Indian restaurants above ₹499</p>
+                </div>
+                <span class="offer-emoji">🛵</span>
+            </div>
+            <div class="offer-card green">
+                <div>
+                    <span class="offer-tag">100% PURE VEG</span>
+                    <h3>Navratri &amp; Veg Specials</h3>
+                    <p>Curated pure vegetarian kitchens across every city</p>
+                </div>
+                <span class="offer-emoji">🌿</span>
+            </div>
+        </section>
+
+        <!-- Sorting & Filters Bar -->
+        <section class="restaurants-section">
+            <div class="section-header wrap">
+                <div>
+                    <h2 id="restaurantsHeading">Top Restaurants in India</h2>
+                    <span class="result-count" id="resultCount">Loading restaurants...</span>
+                </div>
+                <div class="filter-bar">
+                    <select id="sortSelect" class="filter-select" aria-label="Sort restaurants">
+                        <option value="relevance">Sort: Relevance</option>
+                        <option value="rating">Rating: High to Low</option>
+                        <option value="deliveryTime">Delivery Time: Fastest</option>
+                        <option value="costLow">Cost: Low to High</option>
+                        <option value="costHigh">Cost: High to Low</option>
+                    </select>
+                    <label class="veg-toggle">
+                        <input type="checkbox" id="pureVegToggle">
+                        <span class="toggle-slider"></span>
+                        <span class="veg-label">Pure Veg</span>
+                    </label>
+                    <button class="filter-pill" id="favFilterBtn" onclick="toggleFavFilter()">♥ Saved</button>
+                </div>
+            </div>
+
             <div class="restaurant-grid" id="restaurantGrid"></div>
+
+            <div class="load-more-wrap" id="loadMoreWrap">
+                <button class="btn-outline" id="loadMoreBtn" onclick="loadMoreRestaurants()">Show More Restaurants</button>
+            </div>
+        </section>
+
+        <!-- Benefits & Future Vision of BiteBox -->
+        <section class="vision-section">
+            <div class="vision-header">
+                <span class="vision-badge">ABOUT BITEBOX PLATFORM</span>
+                <h2>Benefits &amp; Future Vision of BiteBox</h2>
+                <p>Built on Spring Boot 3, Hibernate ORM &amp; MySQL — designed to combine the hyperlocal speed of Swiggy with the discovery intelligence of Zomato.</p>
+            </div>
+
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <h3>🚀 Key Benefits Today</h3>
+                    <ul>
+                        <li><strong>Auto GPS City Detection:</strong> Instantly detects your Indian city &amp; neighbourhood for hyperlocal restaurant discovery.</li>
+                        <li><strong>100+ Restaurants Per City:</strong> Over 840 curated restaurants across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Kolkata, Pune &amp; Jaipur.</li>
+                        <li><strong>Transparent Billing:</strong> Real-time GST (5%), free delivery above ₹499, and UPI / Card / COD support.</li>
+                        <li><strong>Live 4-Stage Tracking:</strong> Real-time order lifecycle persisted in MySQL via Hibernate JPA.</li>
+                    </ul>
+                </div>
+
+                <div class="vision-card highlight">
+                    <h3>🔮 Future Roadmap (2027+)</h3>
+                    <ul>
+                        <li><strong>AI Taste Concierge:</strong> Personalized Indian dish recommendations based on spice preference, weather, and order history.</li>
+                        <li><strong>15-Minute Express Tiffin:</strong> Dedicated hyperlocal cloud kitchens for hot dosas, thalis, and office lunches.</li>
+                        <li><strong>EV &amp; Drone Green Fleet:</strong> Zero-emission electric bike &amp; autonomous delivery pods in metro corridors.</li>
+                        <li><strong>Live Nutrition &amp; Voice Ordering:</strong> Calorie/macro breakdown on every dish plus voice ordering in 10+ Indian languages.</li>
+                    </ul>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -132,7 +250,7 @@
             </div>
 
             <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
-                <p class="auth-sub">Welcome back! Sign in to order &amp; track deliveries.</p>
+                <p class="auth-sub">Sign in to order from 840+ Indian restaurants &amp; track deliveries.</p>
                 <input type="email" id="loginEmail" placeholder="Email address" required>
                 <input type="password" id="loginPassword" placeholder="Password" required>
                 <div id="loginError" class="form-error"></div>
@@ -141,7 +259,7 @@
             </form>
 
             <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
-                <p class="auth-sub">Join BiteBox for fast delivery across India.</p>
+                <p class="auth-sub">Create your BiteBox account in seconds.</p>
                 <input type="text" id="regName" placeholder="Full Name" required>
                 <input type="email" id="regEmail" placeholder="Email address" required>
                 <input type="password" id="regPassword" placeholder="Password (min 4 chars)" required>
@@ -169,7 +287,7 @@
             <button class="modal-close" onclick="closeModal('ordersModal')">&times;</button>
             <div class="modal-title-bar">
                 <h2>🛵 Your Orders &amp; Live Tracking</h2>
-                <p>Track real-time status stored in MySQL via Spring Boot &amp; Hibernate</p>
+                <p>Real-time order pipeline synced with MySQL via Spring Boot &amp; Hibernate</p>
             </div>
             <div id="ordersListContainer" class="orders-container"></div>
         </div>
@@ -180,21 +298,20 @@
         <div class="modal-card modal-large">
             <button class="modal-close" onclick="closeModal('insightsModal')">&times;</button>
             <div class="modal-title-bar">
-                <h2>📊 BiteBox India — Live Insights &amp; Visualization</h2>
-                <p>Real-time metrics aggregated from MySQL via Hibernate JPA</p>
+                <h2>📊 BiteBox India — Live Food &amp; City Visualization</h2>
+                <p>Real-time analytics across 840+ Indian restaurants and active orders</p>
             </div>
             <div id="insightsContainer"></div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
     <footer class="footer">
         <div class="footer-inner">
             <div>
                 <h3>🍱 BiteBox India</h3>
-                <p>Powered by Spring Boot 3, Hibernate JPA &amp; MySQL. Curated Indian Restaurants Only.</p>
+                <p>Full-Stack Java Application (Spring Boot 3 + Hibernate JPA + MySQL)</p>
             </div>
             <div class="footer-cities">Bengaluru &bull; Hyderabad &bull; Delhi &bull; Mumbai &bull; Chennai &bull; Kolkata &bull; Pune &bull; Jaipur</div>
         </div>
