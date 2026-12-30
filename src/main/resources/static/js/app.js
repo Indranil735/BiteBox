@@ -1,3 +1,81 @@
+const PREVIEW_RESTAURANTS = [
+    { id: 1, name: "Meghana Foods", cuisineType: "Biryani, Andhra, North Indian", city: "Bengaluru", address: "Residency Road, Ashok Nagar, Bengaluru", deliveryTime: 28, costForTwo: 650, rating: 4.7, pureVeg: false, offerTag: "20% OFF up to ₹120", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80" },
+    { id: 2, name: "Vidyarthi Bhavan", cuisineType: "South Indian, Dosa, Filter Coffee", city: "Bengaluru", address: "Gandhi Bazaar Main Rd, Basavanagudi, Bengaluru", deliveryTime: 22, costForTwo: 300, rating: 4.8, pureVeg: true, offerTag: "FREE DELIVERY", imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=80" },
+    { id: 3, name: "Paradise Biryani", cuisineType: "Hyderabadi Biryani, Kebabs, Mughlai", city: "Hyderabad", address: "SD Road, Secunderabad, Hyderabad", deliveryTime: 30, costForTwo: 700, rating: 4.6, pureVeg: false, offerTag: "₹100 OFF above ₹499", imageUrl: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80" },
+    { id: 4, name: "Karim's", cuisineType: "Mughlai, North Indian, Kebabs", city: "Delhi", address: "Gali Kababian, Jama Masjid, Old Delhi", deliveryTime: 35, costForTwo: 800, rating: 4.7, pureVeg: false, offerTag: "FLAT 15% OFF", imageUrl: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80" },
+    { id: 5, name: "Sardar Pav Bhaji", cuisineType: "Street Food, Pav Bhaji, Fast Food", city: "Mumbai", address: "Tardeo Road, Janata Nagar, Mumbai", deliveryTime: 24, costForTwo: 400, rating: 4.5, pureVeg: true, offerTag: "25% OFF up to ₹100", imageUrl: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80" },
+    { id: 6, name: "Saravana Bhavan", cuisineType: "South Indian, Thali, Tiffin", city: "Chennai", address: "Peters Road, Royapettah, Chennai", deliveryTime: 25, costForTwo: 350, rating: 4.6, pureVeg: true, offerTag: "FREE FILTER COFFEE", imageUrl: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80" },
+    { id: 7, name: "Peter Cat", cuisineType: "North Indian, Tandoor, Sizzlers", city: "Kolkata", address: "Park Street, Taltala, Kolkata", deliveryTime: 32, costForTwo: 950, rating: 4.7, pureVeg: false, offerTag: "₹150 OFF above ₹799", imageUrl: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" },
+    { id: 8, name: "Vaishali", cuisineType: "South Indian, Street Food, Snacks", city: "Pune", address: "Fergusson College Rd, Shivajinagar, Pune", deliveryTime: 23, costForTwo: 350, rating: 4.6, pureVeg: true, offerTag: "10% OFF", imageUrl: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80" },
+    { id: 9, name: "Chokhi Dhani Kitchen", cuisineType: "Rajasthani Thali, North Indian, Desserts", city: "Jaipur", address: "Tonk Road, Sitapura, Jaipur", deliveryTime: 34, costForTwo: 750, rating: 4.5, pureVeg: true, offerTag: "FREE GULAB JAMUN", imageUrl: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80" },
+    { id: 10, name: "Bademiya", cuisineType: "Mughlai, Rolls, Kebabs", city: "Mumbai", address: "Tulloch Road, Colaba, Mumbai", deliveryTime: 29, costForTwo: 650, rating: 4.4, pureVeg: false, offerTag: "20% OFF", imageUrl: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80" }
+];
+
+const PREVIEW_MENUS = {
+    1: [
+        { id: 1, itemName: "Meghana Special Chicken Biryani", description: "Boneless spiced chicken layered with fragrant basmati rice", category: "Biryani", price: 340, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
+        { id: 2, itemName: "Paneer Biryani", description: "Char-grilled paneer cubes cooked with aromatic biryani spices", category: "Biryani", price: 295, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=500&q=80" },
+        { id: 3, itemName: "Andhra Chilli Chicken", description: "Fiery Guntur chilli tossed boneless chicken starter", category: "Starters", price: 285, veg: false, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80" },
+        { id: 4, itemName: "Gulab Jamun (2 Pcs)", description: "Warm khoya dumplings soaked in saffron cardamom syrup", category: "Desserts", price: 95, veg: true, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+    ],
+    2: [
+        { id: 5, itemName: "Benne Masala Dosa", description: "Crisp golden dosa roasted in generous white butter with potato palya", category: "South Indian", price: 110, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
+        { id: 6, itemName: "Rava Vada (2 Pcs)", description: "Crispy semolina lentil fritters served with coconut chutney", category: "South Indian", price: 80, veg: true, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=500&q=80" },
+        { id: 7, itemName: "Madras Filter Coffee", description: "Freshly brewed decoction with frothy hot milk", category: "Beverages", price: 45, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" }
+    ],
+    3: [
+        { id: 8, itemName: "Hyderabadi Mutton Dum Biryani", description: "Slow-cooked kacchi dum biryani with saffron & caramelized onions", category: "Biryani", price: 420, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=500&q=80" },
+        { id: 9, itemName: "Double Ka Meetha", description: "Classic Hyderabadi bread pudding with rabri & pistachios", category: "Desserts", price: 130, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+    ],
+    4: [
+        { id: 10, itemName: "Mutton Burra Kebab", description: "Charcoal-grilled lamb chops marinated in yogurt & royal spices", category: "Mughlai", price: 460, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80" },
+        { id: 11, itemName: "Old Delhi Butter Chicken", description: "Tandoori chicken simmered in velvety tomato makhani gravy", category: "North Indian", price: 390, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80" }
+    ],
+    5: [
+        { id: 12, itemName: "Amul Butter Pav Bhaji", description: "Spicy mashed vegetable bhaji topped with generous Amul butter & 2 pavs", category: "Street Food", price: 190, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=500&q=80" },
+        { id: 13, itemName: "Cheese Tawa Pulao", description: "Mumbai-style spiced basmati pulao loaded with melted cheese", category: "Street Food", price: 220, veg: true, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&q=80" }
+    ],
+    6: [
+        { id: 14, itemName: "South Indian Mini Tiffin", description: "Idli, Pongal, Mini Masala Dosa, Vada, Kesari & Filter Coffee", category: "South Indian", price: 210, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80" }
+    ],
+    7: [
+        { id: 15, itemName: "Chelo Kebab", description: "Signature saffron butter rice with seekh & chicken reshmi kebabs", category: "North Indian", price: 495, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80" }
+    ],
+    8: [
+        { id: 16, itemName: "SPDP (Sev Puri Dahi Puri)", description: "Pune's iconic sweet, tangy, spicy chaat topped with curd & sev", category: "Street Food", price: 115, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" }
+    ],
+    9: [
+        { id: 17, itemName: "Royal Rajasthani Thali", description: "Dal Baati Churma, Gatte ki Sabzi, Ker Sangri, Bajra Roti & Chaas", category: "North Indian", price: 395, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80" }
+    ],
+    10: [
+        { id: 18, itemName: "Chicken Bhuna Roll", description: "Flaky paratha stuffed with slow-roasted spiced chicken bhuna", category: "Mughlai", price: 240, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80" }
+    ]
+};
+
+const isStaticHost = () => location.hostname.includes("github.io") || location.protocol === "file:";
+let previewOrders = JSON.parse(localStorage.getItem("bitebox_preview_orders") || "null") || [
+    {
+        id: 1,
+        orderNumber: "BB-48210",
+        restaurant: PREVIEW_RESTAURANTS[0],
+        totalAmount: 666.75,
+        status: "OUT_FOR_DELIVERY",
+        paymentMethod: "UPI",
+        deliveryAddress: "100 Feet Road, Indiranagar, Bengaluru",
+        items: [{ itemName: "Meghana Special Chicken Biryani", quantity: 1 }, { itemName: "Paneer Biryani", quantity: 1 }]
+    },
+    {
+        id: 2,
+        orderNumber: "BB-39104",
+        restaurant: PREVIEW_RESTAURANTS[2],
+        totalAmount: 577.50,
+        status: "DELIVERED",
+        paymentMethod: "CARD",
+        deliveryAddress: "100 Feet Road, Indiranagar, Bengaluru",
+        items: [{ itemName: "Hyderabadi Mutton Dum Biryani", quantity: 1 }, { itemName: "Double Ka Meetha", quantity: 1 }]
+    }
+];
+
 const state = {
     restaurants: [],
     cities: [],
@@ -7,7 +85,7 @@ const state = {
     pureVeg: false,
     currentRestaurant: null,
     currentMenu: [],
-    cart: [], // [{ menuItemId, itemName, price, veg, restaurantId, restaurantName, quantity }]
+    cart: [],
     user: null
 };
 
@@ -45,8 +123,16 @@ function showHome() {
 }
 
 async function loadCities() {
-    const res = await fetch("/api/restaurants/cities");
-    state.cities = await res.json();
+    if (isStaticHost()) {
+        state.cities = [...new Set(PREVIEW_RESTAURANTS.map((r) => r.city))].sort();
+    } else {
+        try {
+            const res = await fetch("/api/restaurants/cities");
+            state.cities = await res.json();
+        } catch {
+            state.cities = [...new Set(PREVIEW_RESTAURANTS.map((r) => r.city))].sort();
+        }
+    }
 
     const select = document.getElementById("citySelect");
     const heroChips = document.getElementById("heroCityChips");
@@ -79,6 +165,19 @@ function applyHeroSearch() {
 }
 
 async function loadRestaurants() {
+    if (isStaticHost()) {
+        state.restaurants = PREVIEW_RESTAURANTS.filter((r) => {
+            const cOk = state.selectedCity === "All India" || r.city === state.selectedCity;
+            const cuOk = state.selectedCuisine === "All" || r.cuisineType.toLowerCase().includes(state.selectedCuisine.toLowerCase());
+            const q = state.searchQuery.trim().toLowerCase();
+            const qOk = !q || r.name.toLowerCase().includes(q) || r.cuisineType.toLowerCase().includes(q) || r.city.toLowerCase().includes(q);
+            const vOk = !state.pureVeg || r.pureVeg;
+            return cOk && cuOk && qOk && vOk;
+        });
+        renderRestaurants();
+        return;
+    }
+
     const params = new URLSearchParams();
     if (state.selectedCity !== "All India") params.set("city", state.selectedCity);
     if (state.selectedCuisine !== "All") params.set("cuisine", state.selectedCuisine);
@@ -129,8 +228,12 @@ function renderRestaurants() {
 }
 
 async function openMenuModal(restaurantId) {
-    const restRes = await fetch(`/api/restaurants/${restaurantId}`);
-    state.currentRestaurant = await restRes.json();
+    if (isStaticHost()) {
+        state.currentRestaurant = PREVIEW_RESTAURANTS.find((r) => r.id === restaurantId);
+    } else {
+        const restRes = await fetch(`/api/restaurants/${restaurantId}`);
+        state.currentRestaurant = await restRes.json();
+    }
     document.getElementById("menuVegToggle").checked = false;
 
     document.getElementById("menuModalHeader").innerHTML = `
@@ -145,8 +248,13 @@ async function openMenuModal(restaurantId) {
 async function reloadCurrentMenu() {
     if (!state.currentRestaurant) return;
     const vegOnly = document.getElementById("menuVegToggle").checked;
-    const res = await fetch(`/api/restaurants/${state.currentRestaurant.id}/menu?vegOnly=${vegOnly}`);
-    state.currentMenu = await res.json();
+    if (isStaticHost()) {
+        const items = PREVIEW_MENUS[state.currentRestaurant.id] || [];
+        state.currentMenu = vegOnly ? items.filter((i) => i.veg) : items;
+    } else {
+        const res = await fetch(`/api/restaurants/${state.currentRestaurant.id}/menu?vegOnly=${vegOnly}`);
+        state.currentMenu = await res.json();
+    }
     renderMenuItems();
 }
 
@@ -310,6 +418,33 @@ async function placeOrder() {
         return;
     }
 
+    if (isStaticHost()) {
+        const subtotal = state.cart.reduce((s, c) => s + c.price * c.quantity, 0);
+        const deliveryFee = subtotal >= 499 ? 0 : 35;
+        const gst = +(subtotal * 0.05).toFixed(2);
+        const total = +(subtotal + deliveryFee + gst).toFixed(2);
+        const rest = PREVIEW_RESTAURANTS.find((r) => r.id === state.cart[0].restaurantId);
+        const order = {
+            id: Date.now(),
+            orderNumber: "BB-" + Math.floor(10000 + Math.random() * 90000),
+            restaurant: rest,
+            totalAmount: total,
+            status: "CONFIRMED",
+            paymentMethod: document.getElementById("checkoutPayment").value,
+            deliveryAddress: document.getElementById("checkoutAddress").value,
+            items: state.cart.map((c) => ({ itemName: c.itemName, quantity: c.quantity }))
+        };
+        previewOrders.unshift(order);
+        localStorage.setItem("bitebox_preview_orders", JSON.stringify(previewOrders));
+        state.cart = [];
+        updateCartUI();
+        closeCartDrawer();
+        closeModal("menuModal");
+        showToast(`Order ${order.orderNumber} placed!`);
+        openOrdersModal();
+        return;
+    }
+
     const payload = {
         restaurantId: state.cart[0].restaurantId,
         deliveryAddress: document.getElementById("checkoutAddress").value,
@@ -340,13 +475,14 @@ async function placeOrder() {
 
 /* Auth */
 async function checkSession() {
+    if (isStaticHost()) {
+        state.user = JSON.parse(localStorage.getItem("bitebox_preview_user") || "null");
+        updateAuthButton();
+        return;
+    }
     const res = await fetch("/api/auth/me");
     const data = await res.json();
-    if (data && data.id) {
-        state.user = data;
-    } else {
-        state.user = null;
-    }
+    state.user = (data && data.id) ? data : null;
     updateAuthButton();
 }
 
@@ -379,6 +515,15 @@ function fillDemoLogin() {
 
 async function handleLogin(e) {
     e.preventDefault();
+    if (isStaticHost()) {
+        state.user = { id: 1, fullName: "Indranil Soma", email: document.getElementById("loginEmail").value, address: "100 Feet Road, Indiranagar", city: "Bengaluru" };
+        localStorage.setItem("bitebox_preview_user", JSON.stringify(state.user));
+        updateAuthButton();
+        closeModal("authModal");
+        showToast(`Welcome back, ${state.user.fullName}!`);
+        return;
+    }
+
     const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -400,6 +545,21 @@ async function handleLogin(e) {
 
 async function handleRegister(e) {
     e.preventDefault();
+    if (isStaticHost()) {
+        state.user = {
+            id: 2,
+            fullName: document.getElementById("regName").value,
+            email: document.getElementById("regEmail").value,
+            address: document.getElementById("regAddress").value,
+            city: document.getElementById("regCity").value
+        };
+        localStorage.setItem("bitebox_preview_user", JSON.stringify(state.user));
+        updateAuthButton();
+        closeModal("authModal");
+        showToast(`Account created! Welcome ${state.user.fullName}`);
+        return;
+    }
+
     const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -424,7 +584,11 @@ async function handleRegister(e) {
 }
 
 async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    if (isStaticHost()) {
+        localStorage.removeItem("bitebox_preview_user");
+    } else {
+        await fetch("/api/auth/logout", { method: "POST" });
+    }
     state.user = null;
     updateAuthButton();
     showToast("Signed out");
@@ -442,8 +606,13 @@ async function openOrdersModal() {
 }
 
 async function loadMyOrders() {
-    const res = await fetch("/api/orders/my");
-    const orders = await res.json();
+    let orders;
+    if (isStaticHost()) {
+        orders = previewOrders;
+    } else {
+        const res = await fetch("/api/orders/my");
+        orders = await res.json();
+    }
     const container = document.getElementById("ordersListContainer");
 
     if (!Array.isArray(orders) || orders.length === 0) {
@@ -483,6 +652,19 @@ async function loadMyOrders() {
 }
 
 async function advanceOrder(orderId) {
+    if (isStaticHost()) {
+        const stages = ["CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
+        const order = previewOrders.find((o) => o.id === orderId);
+        if (order) {
+            const idx = stages.indexOf(order.status);
+            if (idx < stages.length - 1) order.status = stages[idx + 1];
+            localStorage.setItem("bitebox_preview_orders", JSON.stringify(previewOrders));
+        }
+        await loadMyOrders();
+        showToast("Order status updated!");
+        return;
+    }
+
     await fetch(`/api/orders/${orderId}/advance`, { method: "PATCH" });
     await loadMyOrders();
     showToast("Order status updated in MySQL!");
@@ -491,8 +673,21 @@ async function advanceOrder(orderId) {
 /* Insights Visualization */
 async function openInsightsModal() {
     document.getElementById("insightsModal").classList.add("open");
-    const res = await fetch("/api/orders/analytics");
-    const data = await res.json();
+    let data;
+    if (isStaticHost()) {
+        const restaurantsByCity = {};
+        PREVIEW_RESTAURANTS.forEach((r) => restaurantsByCity[r.city] = (restaurantsByCity[r.city] || 0) + 1);
+        const ordersByStatus = { CONFIRMED: 0, PREPARING: 0, OUT_FOR_DELIVERY: 0, DELIVERED: 0 };
+        let totalRevenue = 0;
+        previewOrders.forEach((o) => {
+            ordersByStatus[o.status] = (ordersByStatus[o.status] || 0) + 1;
+            totalRevenue += Number(o.totalAmount);
+        });
+        data = { totalRestaurants: PREVIEW_RESTAURANTS.length, totalOrders: previewOrders.length, totalRevenue, restaurantsByCity, ordersByStatus };
+    } else {
+        const res = await fetch("/api/orders/analytics");
+        data = await res.json();
+    }
 
     const maxCity = Math.max(1, ...Object.values(data.restaurantsByCity || { a: 1 }));
     const maxStatus = Math.max(1, ...Object.values(data.ordersByStatus || { a: 1 }));
