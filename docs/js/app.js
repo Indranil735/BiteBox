@@ -1,3 +1,23 @@
+const HERO_SLIDES = [
+    { price: "₹320", limited: "ONLY FOR LIMITED TIME • FLAT 20% OFF", giant: "BITEBOX", title: "MEGHANA SPECIAL BIRYANI", desc: "Fragrant long-grain basmati rice layered with signature Indian spices, slow-cooked fresh to order across 840+ Indian kitchens.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80" },
+    { price: "₹110", limited: "BENGALURU CLASSIC • FREE DELIVERY", giant: "DOSA", title: "BENNE MASALA DOSA", desc: "Crisp golden dosa roasted in generous white butter, served with coconut chutney & hot sambar.", img: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=80" },
+    { price: "₹390", limited: "OLD DELHI SPECIAL • 15% OFF", giant: "MUGHLAI", title: "OLD DELHI BUTTER CHICKEN", desc: "Charcoal-grilled tandoori chicken simmered in velvety tomato makhani gravy with khamiri roti.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80" }
+];
+let heroSlideIdx = 0;
+
+function renderHeroSlide() {
+    const s = HERO_SLIDES[heroSlideIdx];
+    document.getElementById("heroPrice").textContent = s.price;
+    document.getElementById("heroLimited").textContent = s.limited;
+    document.getElementById("heroGiantTitle").textContent = s.giant;
+    document.getElementById("heroFeatureTitle").textContent = s.title;
+    document.getElementById("heroFeatureDesc").textContent = s.desc;
+    document.getElementById("heroDishImg").src = s.img;
+}
+function nextHeroSlide() { heroSlideIdx = (heroSlideIdx + 1) % HERO_SLIDES.length; renderHeroSlide(); }
+function prevHeroSlide() { heroSlideIdx = (heroSlideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHeroSlide(); }
+function scrollToRestaurants() { document.getElementById("restaurants").scrollIntoView({ behavior: "smooth" }); }
+
 const CITY_COORDS = {
     "Bengaluru": [12.9716, 77.5946],
     "Mumbai": [19.0760, 72.8777],
@@ -75,9 +95,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         loadRestaurants(true);
     });
 
-    document.querySelectorAll("#mindGrid .mind-card").forEach((btn) => {
+    document.querySelectorAll("#mindGrid .c-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#mindGrid .mind-card").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll("#mindGrid .c-pill").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
             state.selectedCuisine = btn.dataset.cuisine;
             loadRestaurants(true);
@@ -111,7 +131,8 @@ function detectUserLocation(manualClick) {
             label.textContent = `GPS: ${areaText}`;
             state.selectedCity = nearest;
             document.getElementById("citySelect").value = nearest;
-            document.getElementById("heroLocationBadge").textContent = `Delivering in ${areaText} • 100+ Top Restaurants`;
+            const badge = document.getElementById("heroLocationBadge");
+            if (badge) badge.textContent = `Delivering in ${areaText} • 100+ Top Restaurants`;
             loadRestaurants(true);
             if (manualClick) showToast(`Location set to ${areaText}`);
         },
@@ -146,34 +167,18 @@ async function loadCities() {
     }
 
     const select = document.getElementById("citySelect");
-    const heroChips = document.getElementById("heroCityChips");
-    heroChips.innerHTML = "";
-
     state.cities.forEach((city) => {
         const opt = document.createElement("option");
         opt.value = city;
         opt.textContent = `${city} (105+)`;
         select.appendChild(opt);
-
-        const btn = document.createElement("button");
-        btn.className = "hero-city-btn";
-        btn.textContent = city;
-        btn.onclick = () => {
-            state.selectedCity = city;
-            select.value = city;
-            document.getElementById("detectedLocLabel").textContent = `Selected: ${city}`;
-            loadRestaurants(true);
-            document.querySelector(".restaurants-section").scrollIntoView({ behavior: "smooth" });
-        };
-        heroChips.appendChild(btn);
     });
 }
 
 function applyHeroSearch() {
-    state.searchQuery = document.getElementById("heroSearchInput").value;
-    document.getElementById("navSearchInput").value = state.searchQuery;
+    state.searchQuery = document.getElementById("navSearchInput").value;
     loadRestaurants(true);
-    document.querySelector(".restaurants-section").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("restaurants").scrollIntoView({ behavior: "smooth" });
 }
 
 function toggleFavFilter() {
@@ -249,40 +254,31 @@ function renderRestaurants() {
     let list = state.restaurants;
     if (state.favOnly) list = list.filter((r) => state.favorites.includes(r.id));
 
-    heading.textContent = state.selectedCity === "All India"
-        ? "Top Restaurants Across India"
-        : `Top Restaurants in ${state.selectedCity}`;
+    heading.textContent = state.selectedCity === "All India" ? "INDIAN" : state.selectedCity.toUpperCase();
     count.textContent = `Showing ${list.length} of ${state.totalElements} restaurants`;
     loadMoreWrap.classList.toggle("hidden", !state.hasMore || state.favOnly);
 
     if (list.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:#fff;border-radius:14px;">No restaurants match your filters. Try another city or search!</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:#1a1a1a;border-radius:8px;color:#9e9e9e;">No restaurants match your filters.</div>`;
         return;
     }
 
-    grid.innerHTML = list.map((r) => {
+    grid.innerHTML = list.map((r, idx) => {
         const isFav = state.favorites.includes(r.id);
         return `
-        <div class="rest-card" onclick="openMenuModal(${r.id})">
-            <div class="rest-img-wrap">
+        <div class="dark-card ${idx === 0 ? "featured" : ""}" onclick="openMenuModal(${r.id})">
+            <div class="dark-card-img">
                 <img src="${r.imageUrl}" alt="${r.name}" loading="lazy">
-                <div class="rest-img-grad"></div>
-                <button class="fav-btn ${isFav ? "saved" : ""}" onclick="toggleFavorite(${r.id}, event)">${isFav ? "♥" : "♡"}</button>
-                ${r.offerTag ? `<div class="offer-badge">${r.offerTag}</div>` : ""}
-                ${r.pureVeg ? `<div class="veg-pill">PURE VEG</div>` : ""}
+                <button class="card-fav ${isFav ? "saved" : ""}" onclick="toggleFavorite(${r.id}, event)">${isFav ? "♥" : "♡"}</button>
+                <div class="card-rating">&#9733; ${r.rating}</div>
             </div>
-            <div class="rest-body">
-                <div class="rest-top">
-                    <div class="rest-name">${r.name}</div>
-                    <div class="rating-pill">&#9733; ${r.rating}</div>
-                </div>
-                <div class="rest-cuisine">${r.cuisineType}</div>
-                <div class="rest-area">📍 ${r.area || r.address}, ${r.city} &bull; ${r.distanceKm || 2.2} km</div>
-                <div class="rest-meta">
-                    <span>🕒 ${r.deliveryTime} mins</span>
-                    <span>₹${r.costForTwo} for two</span>
-                    <span>${(r.reviewCount || 900).toLocaleString()}+ reviews</span>
-                </div>
+            <div class="dark-card-bar">
+                <div class="dark-card-name">${r.name}</div>
+                <div class="dark-card-price">₹${r.costForTwo}</div>
+            </div>
+            <div class="dark-card-sub">
+                <span>${r.area || r.city} &bull; ${r.deliveryTime} mins</span>
+                <span>${r.pureVeg ? "🌿 VEG" : r.offerTag || ""}</span>
             </div>
         </div>
         `;
