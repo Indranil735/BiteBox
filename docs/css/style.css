@@ -246,29 +246,12 @@ body {
     cursor: pointer;
 }
 
-/* Hero Section with Looping Food Video + Subtle Motion */
+/* Hero Section on Clean Cream Paper Canvas */
 .hero {
     position: relative;
     padding: 56px 24px 40px;
     background: var(--color-cream-paper);
     overflow: hidden;
-}
-
-.hero-bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.25;
-    z-index: 0;
-}
-
-.hero-bg-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(251, 249, 246, 0.94) 0%, rgba(251, 249, 246, 0.84) 55%, rgba(251, 249, 246, 0.7) 100%);
-    z-index: 0;
 }
 
 @keyframes gentleFloat {

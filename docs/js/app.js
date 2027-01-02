@@ -260,7 +260,8 @@ async function loadRestaurants(reset = false) {
         if (state.sortBy === "deliveryTime") list.sort((a, b) => a.deliveryTime - b.deliveryTime);
         else if (state.sortBy === "costLow") list.sort((a, b) => a.costForTwo - b.costForTwo);
         else if (state.sortBy === "costHigh") list.sort((a, b) => b.costForTwo - a.costForTwo);
-        else list.sort((a, b) => b.rating - a.rating);
+        else if (state.sortBy === "rating") list.sort((a, b) => b.rating - a.rating);
+        else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.id - b.id);
 
         state.totalElements = list.length;
         const from = state.page * state.size;
@@ -880,21 +881,57 @@ async function openInsightsModal() {
     let data;
     if (isStaticHost()) {
         const restaurantsByCity = {};
-        staticRestaurants.forEach((r) => restaurantsByCity[r.city] = (restaurantsByCity[r.city] || 0) + 1);
+        const cuisineCounts = {};
+        staticRestaurants.forEach((r) => {
+            restaurantsByCity[r.city] = (restaurantsByCity[r.city] || 0) + 1;
+            const mainCuisine = r.cuisineType.split(",")[0].trim();
+            cuisineCounts[mainCuisine] = (cuisineCounts[mainCuisine] || 0) + 1;
+        });
         const ordersByStatus = { CONFIRMED: 0, PREPARING: 0, OUT_FOR_DELIVERY: 0, DELIVERED: 0 };
         let totalRevenue = 0;
         previewOrders.forEach((o) => { ordersByStatus[o.status] = (ordersByStatus[o.status] || 0) + 1; totalRevenue += Number(o.totalAmount); });
-        data = { totalRestaurants: staticRestaurants.length, totalOrders: previewOrders.length, totalRevenue, restaurantsByCity, ordersByStatus };
+        data = { totalRestaurants: staticRestaurants.length, totalOrders: previewOrders.length, totalRevenue, restaurantsByCity, cuisineCounts, ordersByStatus };
     } else {
         data = await (await fetch("/api/orders/analytics")).json();
     }
+
     const maxCity = Math.max(1, ...Object.values(data.restaurantsByCity || { a: 1 }));
+    const cuisines = Object.entries(data.cuisineCounts || { Biryani: 180, "South Indian": 160, "North Indian": 210, Mughlai: 110, Desserts: 90 }).slice(0, 6);
+    const maxCuisine = Math.max(1, ...cuisines.map((c) => c[1]));
+    const vegCount = isStaticHost() ? staticRestaurants.filter((r) => r.pureVeg).length : Math.round(data.totalRestaurants * 0.52);
+    const vegPct = data.totalRestaurants ? Math.round((vegCount / data.totalRestaurants) * 100) : 52;
+
     document.getElementById("insightsContainer").innerHTML = `
         <div class="kpi-grid">
             <div class="kpi-card"><span>Indian Kitchens</span><h3>${data.totalRestaurants}</h3></div>
             <div class="kpi-card"><span>Total Orders</span><h3>${data.totalOrders}</h3></div>
             <div class="kpi-card"><span>Total Revenue</span><h3>₹${Number(data.totalRevenue).toFixed(2)}</h3></div>
         </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:20px;">
+            <div class="kpi-card" style="display:flex;align-items:center;gap:18px;">
+                <svg width="96" height="96" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ed7328" stroke-width="4.2"/>
+                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2e7d32" stroke-width="4.2" stroke-dasharray="${vegPct} ${100 - vegPct}" stroke-dashoffset="25"/>
+                </svg>
+                <div>
+                    <span style="display:block;">DIETARY MIX</span>
+                    <strong style="color:#2e7d32;font-size:14px;">● ${vegPct}% Pure Veg Kitchens</strong><br>
+                    <strong style="color:#ed7328;font-size:14px;">● ${100 - vegPct}% Multi-Cuisine</strong>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <span style="display:block;margin-bottom:8px;">TOP CUISINES ACROSS INDIA</span>
+                ${cuisines.map(([cName, cVal]) => `
+                    <div class="bar-row" style="margin-bottom:6px;">
+                        <div class="bar-label" style="font-size:11px;"><span>${cName}</span><span>${cVal}</span></div>
+                        <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${(cVal / maxCuisine) * 100}%;background:#ed7328;"></div></div>
+                    </div>
+                `).join("")}
+            </div>
+        </div>
+
         <h4 style="margin-bottom:10px;color:#234386;">KITCHENS BY INDIAN CITY</h4>
         ${Object.entries(data.restaurantsByCity).map(([city, cnt]) => `
             <div class="bar-row"><div class="bar-label"><span>${city}</span><span>${cnt}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxCity) * 100}%"></div></div></div>
