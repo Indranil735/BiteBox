@@ -87,6 +87,7 @@ const state = {
     currentRestaurant: null,
     currentMenu: [],
     menuCategory: "All",
+    orderTab: "active",
     selectedSizes: {},
     cart: [],
     couponCode: "",
@@ -174,7 +175,10 @@ function detectUserLocation(manualClick) {
 
             label.textContent = `GPS: ${areaText.toUpperCase()}`;
             state.selectedCity = nearest;
-            document.getElementById("citySelect").value = nearest;
+            const citySel = document.getElementById("citySelect");
+            citySel.value = nearest;
+            const opt = citySel.options[citySel.selectedIndex];
+            if (opt) opt.textContent = areaText.toUpperCase();
             loadRestaurants(true);
             if (manualClick) showToast(`Location detected: ${areaText}`);
         },
@@ -361,6 +365,7 @@ async function openMenuModal(restaurantId) {
     document.querySelector(".orange-band").classList.add("hidden");
     document.getElementById("kitchens").classList.add("hidden");
     document.getElementById("vision").classList.add("hidden");
+    document.getElementById("ordersPage").classList.add("hidden");
     document.getElementById("restaurantPage").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -478,11 +483,11 @@ function renderRestaurantMenu() {
                     <span class="micro-tag">${item.category}</span>
                     ${item.spice ? `<span class="micro-tag">${item.spice}</span>` : ""}
                     ${item.kcal ? `<span class="micro-tag">${item.kcal}</span>` : ""}
-                    <select class="size-select" onchange="changeDishSize(${item.id}, this.value)">
-                        <option value="Regular" ${size === "Regular" ? "selected" : ""}>Size: Regular</option>
-                        <option value="Large" ${size === "Large" ? "selected" : ""}>Size: Large (+₹60)</option>
-                        <option value="Family" ${size === "Family" ? "selected" : ""}>Size: Family (+₹140)</option>
-                    </select>
+                    <span class="size-pills">
+                        <button class="size-pill ${size === "Regular" ? "active" : ""}" onclick="changeDishSize(${item.id}, 'Regular')">R</button>
+                        <button class="size-pill ${size === "Large" ? "active" : ""}" onclick="changeDishSize(${item.id}, 'Large')">L +₹60</button>
+                        <button class="size-pill ${size === "Family" ? "active" : ""}" onclick="changeDishSize(${item.id}, 'Family')">F +₹140</button>
+                    </span>
                 </div>
             </div>
             <div class="dish-action">
@@ -764,35 +769,95 @@ async function logout() {
 
 async function openOrdersModal() {
     if (!state.user) { openAuthModal(); showToast("Sign in to view orders"); return; }
-    document.getElementById("ordersModal").classList.add("open");
+    document.querySelector(".hero").classList.add("hidden");
+    document.querySelector(".orange-band").classList.add("hidden");
+    document.getElementById("kitchens").classList.add("hidden");
+    document.getElementById("vision").classList.add("hidden");
+    document.getElementById("restaurantPage").classList.add("hidden");
+    document.getElementById("ordersPage").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
     await loadMyOrders();
 }
 
+function closeOrdersPage() {
+    document.getElementById("ordersPage").classList.add("hidden");
+    document.querySelector(".hero").classList.remove("hidden");
+    document.querySelector(".orange-band").classList.remove("hidden");
+    document.getElementById("kitchens").classList.remove("hidden");
+    document.getElementById("vision").classList.remove("hidden");
+}
+
+function switchOrderTab(tab) {
+    state.orderTab = tab;
+    document.getElementById("tabActiveOrders").classList.toggle("active", tab === "active");
+    document.getElementById("tabPastOrders").classList.toggle("active", tab === "past");
+    loadMyOrders();
+}
+
 async function loadMyOrders() {
-    const orders = isStaticHost() ? previewOrders : await (await fetch("/api/orders/my")).json();
+    const allOrders = isStaticHost() ? previewOrders : await (await fetch("/api/orders/my")).json();
     const container = document.getElementById("ordersListContainer");
-    if (!Array.isArray(orders) || orders.length === 0) {
-        container.innerHTML = `<p style="text-align:center;padding:30px;color:#333;">No orders placed yet.</p>`;
+    const orders = Array.isArray(allOrders)
+        ? allOrders.filter((o) => state.orderTab === "active" ? o.status !== "DELIVERED" : o.status === "DELIVERED")
+        : [];
+
+    if (orders.length === 0) {
+        container.innerHTML = `<div class="order-track-card" style="text-align:center;padding:42px;">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#234386;">NO ${state.orderTab.toUpperCase()} ORDERS</h3>
+            <p style="color:#444;margin:8px 0 18px;">Explore 840+ Indian kitchens and place your next order!</p>
+            <button class="btn-indigo" onclick="closeOrdersPage()">EXPLORE KITCHENS</button>
+        </div>`;
         return;
     }
+
     const stages = ["CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
     const labels = ["Confirmed", "Preparing", "Out for Delivery", "Delivered"];
+    const etas = ["26 mins", "18 mins", "9 mins", "Arrived"];
+
     container.innerHTML = orders.map((o) => {
-        const idx = stages.indexOf(o.status);
+        const idx = Math.max(0, stages.indexOf(o.status));
+        const pct = (idx / 3) * 100;
+        const restName = o.restaurant ? o.restaurant.name : "BiteBox Kitchen";
+        const restId = o.restaurant ? o.restaurant.id : 1;
         return `
-        <div class="order-card">
-            <div class="order-head"><div><strong>${o.restaurant.name}</strong> &bull; ${o.orderNumber}</div><div><strong>₹${Number(o.totalAmount).toFixed(2)}</strong></div></div>
-            <div style="font-size:13px;color:#333;">${o.items.map((i) => `${i.itemName} &times; ${i.quantity}`).join(", ")}</div>
-            <div class="tracker">${stages.map((s, i) => `<div class="step ${i < idx ? "done" : (i === idx ? (o.status === "DELIVERED" ? "done" : "current") : "")}">${labels[i]}</div>`).join("")}</div>
-            ${o.status !== "DELIVERED"
-                ? `<button class="btn-orange-outline" style="padding:8px 16px;" onclick="advanceOrder(${o.id})">SIMULATE NEXT STAGE &rarr;</button>`
-                : `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span style="color:#2e7d32;font-weight:600;font-size:13px;">✓ Delivered</span><button class="btn-indigo-sm" onclick="reorder(${o.restaurant ? o.restaurant.id : 1})">↻ REORDER</button></div>`}
+        <div class="order-track-card">
+            <div class="order-head">
+                <div>
+                    <span class="eyebrow-sm">ORDER #${o.orderNumber}</span>
+                    <strong style="font-size:20px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.03em;">${restName}</strong>
+                </div>
+                <div style="text-align:right;">
+                    <strong style="font-size:18px;color:#ed7328;">₹${Number(o.totalAmount).toFixed(2)}</strong>
+                    <div style="font-size:11px;color:#555;">${o.paymentMethod || "UPI"} &bull; ETA: ${etas[idx]}</div>
+                </div>
+            </div>
+
+            <div class="order-route-bar">
+                <div class="order-route-fill" style="width:${pct}%"></div>
+                <div class="order-scooter" style="left:${Math.max(4, Math.min(96, pct))}%">🛵</div>
+            </div>
+
+            <div class="tracker">
+                ${stages.map((s, i) => `<div class="step ${i < idx ? "done" : (i === idx ? (o.status === "DELIVERED" ? "done" : "current") : "")}">${labels[i]}</div>`).join("")}
+            </div>
+
+            <div class="partner-strip">
+                <div><strong>Delivery Partner:</strong> Ramesh Kumar (★ 4.9) &bull; ${o.deliveryAddress || "Hyderabad"}</div>
+                <div><strong>Items:</strong> ${o.items.map((i) => `${i.itemName} &times; ${i.quantity}`).join(", ")}</div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                ${o.status !== "DELIVERED"
+                    ? `<button class="btn-orange-outline" style="padding:9px 18px;" onclick="advanceOrder(${o.id})">SIMULATE NEXT STAGE &rarr;</button>`
+                    : `<span style="color:#2e7d32;font-weight:600;font-size:13px;">✓ Delivered safely</span>`}
+                <button class="btn-indigo-sm" onclick="reorder(${restId})">↻ REORDER</button>
+            </div>
         </div>`;
     }).join("");
 }
 
 async function reorder(restaurantId) {
-    closeModal("ordersModal");
+    closeOrdersPage();
     await openMenuModal(restaurantId);
     showToast("Ready to reorder!");
 }

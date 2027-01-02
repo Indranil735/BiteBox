@@ -48,9 +48,12 @@
         </div>
     </header>
 
-    <!-- Hero Section with Real Food Background Photo + Cream Editorial Scrim -->
+    <!-- Hero Section with Looping Food Video + Cream Editorial Scrim -->
     <section class="hero">
-        <div class="hero-bg-photo" aria-hidden="true"></div>
+        <video class="hero-bg-video" autoplay muted loop playsinline
+               poster="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1600&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-preparing-food-in-a-pan-on-a-stove-43374-large.mp4" type="video/mp4">
+        </video>
         <div class="hero-bg-scrim" aria-hidden="true"></div>
         <!-- Botanical Line-Art SVG Bleeding Off Edges -->
         <svg class="botanical-art hero-botanical-left" viewBox="0 0 220 320" fill="none" aria-hidden="true">
@@ -427,17 +430,27 @@
         </div>
     </div>
 
-    <!-- Live Order Tracking Modal -->
-    <div class="modal-backdrop" id="ordersModal">
-        <div class="modal-card modal-large">
-            <button class="modal-close" onclick="closeModal('ordersModal')">&times;</button>
-            <div class="modal-title-bar">
-                <h2>YOUR ORDERS &amp; LIVE TRACKING</h2>
-                <p>Real-time 4-stage delivery tracker backed by Spring Boot &amp; MySQL</p>
+    <!-- Full-Page Swiggy-Style Orders & Live Tracking Page -->
+    <section class="orders-page hidden" id="ordersPage">
+        <div class="container">
+            <div class="rest-page-top">
+                <button class="btn-orange-outline" style="padding:10px 22px;" onclick="closeOrdersPage()">&larr; BACK TO KITCHENS</button>
+                <span class="eyebrow">BITEBOX / LIVE ORDER TRACKING</span>
             </div>
+
+            <div class="section-header-center" style="margin-bottom:22px;">
+                <span class="eyebrow">REAL-TIME SWIGGY-STYLE TRACKER</span>
+                <h2 class="section-heading">YOUR ORDERS &amp; LIVE TRACKING</h2>
+            </div>
+
+            <div class="auth-tabs" style="max-width:380px;margin:0 auto 24px;">
+                <button class="auth-tab active" id="tabActiveOrders" onclick="switchOrderTab('active')">ACTIVE ORDERS</button>
+                <button class="auth-tab" id="tabPastOrders" onclick="switchOrderTab('past')">PAST ORDERS</button>
+            </div>
+
             <div id="ordersListContainer"></div>
         </div>
-    </div>
+    </section>
 
     <!-- Insights Visualization Modal -->
     <div class="modal-backdrop" id="insightsModal">
