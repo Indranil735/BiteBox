@@ -1,23 +1,3 @@
-const HERO_SLIDES = [
-    { price: "₹320", limited: "ONLY FOR LIMITED TIME • FLAT 20% OFF", giant: "BITEBOX", title: "MEGHANA SPECIAL BIRYANI", desc: "Fragrant long-grain basmati rice layered with signature Indian spices, slow-cooked fresh to order across 840+ Indian kitchens.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80" },
-    { price: "₹110", limited: "BENGALURU CLASSIC • FREE DELIVERY", giant: "DOSA", title: "BENNE MASALA DOSA", desc: "Crisp golden dosa roasted in generous white butter, served with coconut chutney & hot sambar.", img: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=80" },
-    { price: "₹390", limited: "OLD DELHI SPECIAL • 15% OFF", giant: "MUGHLAI", title: "OLD DELHI BUTTER CHICKEN", desc: "Charcoal-grilled tandoori chicken simmered in velvety tomato makhani gravy with khamiri roti.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80" }
-];
-let heroSlideIdx = 0;
-
-function renderHeroSlide() {
-    const s = HERO_SLIDES[heroSlideIdx];
-    document.getElementById("heroPrice").textContent = s.price;
-    document.getElementById("heroLimited").textContent = s.limited;
-    document.getElementById("heroGiantTitle").textContent = s.giant;
-    document.getElementById("heroFeatureTitle").textContent = s.title;
-    document.getElementById("heroFeatureDesc").textContent = s.desc;
-    document.getElementById("heroDishImg").src = s.img;
-}
-function nextHeroSlide() { heroSlideIdx = (heroSlideIdx + 1) % HERO_SLIDES.length; renderHeroSlide(); }
-function prevHeroSlide() { heroSlideIdx = (heroSlideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHeroSlide(); }
-function scrollToRestaurants() { document.getElementById("restaurants").scrollIntoView({ behavior: "smooth" }); }
-
 const CITY_COORDS = {
     "Bengaluru": [12.9716, 77.5946],
     "Mumbai": [19.0760, 72.8777],
@@ -30,10 +10,10 @@ const CITY_COORDS = {
 };
 
 const FALLBACK_MENUS = [
-    { id: 1, itemName: "Signature Special Biryani", description: "Fragrant long-grain basmati rice slow-cooked with saffron & whole spices", category: "Biryani", price: 320, veg: false, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
-    { id: 2, itemName: "Paneer Tikka Butter Masala", description: "Char-grilled cottage cheese simmered in creamy tomato makhani gravy", category: "North Indian", price: 280, veg: true, bestseller: true, imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" },
-    { id: 3, itemName: "Ghee Roast Masala Dosa", description: "Crisp golden dosa roasted in pure desi ghee with potato masala & chutneys", category: "South Indian", price: 140, veg: true, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
-    { id: 4, itemName: "Royal Gulab Jamun (2 Pcs)", description: "Warm khoya dumplings soaked in rose-cardamom sugar syrup", category: "Desserts", price: 90, veg: true, bestseller: false, imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+    { id: 1, itemName: "Signature Special Biryani", description: "Fragrant long-grain basmati rice slow-cooked with saffron & whole spices", category: "Biryani", price: 320, veg: false, bestseller: true, spice: "Medium Spice", kcal: "540 kcal", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
+    { id: 2, itemName: "Paneer Tikka Butter Masala", description: "Char-grilled cottage cheese simmered in creamy tomato makhani gravy", category: "North Indian", price: 280, veg: true, bestseller: true, spice: "Mild Spice", kcal: "460 kcal", imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" },
+    { id: 3, itemName: "Ghee Roast Masala Dosa", description: "Crisp golden dosa roasted in pure desi ghee with potato masala & chutneys", category: "South Indian", price: 140, veg: true, bestseller: false, spice: "Mild Spice", kcal: "340 kcal", imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
+    { id: 4, itemName: "Royal Gulab Jamun (2 Pcs)", description: "Warm khoya dumplings soaked in rose-cardamom sugar syrup", category: "Desserts", price: 90, veg: true, bestseller: false, spice: "Sweet", kcal: "260 kcal", imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
 ];
 
 const isStaticHost = () => location.hostname.includes("github.io") || location.protocol === "file:";
@@ -57,6 +37,7 @@ const state = {
     currentRestaurant: null,
     currentMenu: [],
     cart: [],
+    couponCode: "",
     user: null
 };
 
@@ -76,7 +57,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("citySelect").addEventListener("change", (e) => {
         state.selectedCity = e.target.value;
-        document.getElementById("detectedLocLabel").textContent = state.selectedCity === "All India" ? "All India" : `Selected: ${state.selectedCity}`;
+        document.getElementById("detectedLocLabel").textContent =
+            state.selectedCity === "All India" ? "ALL INDIA — 840+ KITCHENS" : `DELIVERING TO ${state.selectedCity.toUpperCase()}`;
         loadRestaurants(true);
     });
 
@@ -95,9 +77,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         loadRestaurants(true);
     });
 
-    document.querySelectorAll("#mindGrid .c-pill").forEach((btn) => {
+    document.querySelectorAll("#mindGrid .tag-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#mindGrid .c-pill").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll("#mindGrid .tag-pill").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
             state.selectedCuisine = btn.dataset.cuisine;
             loadRestaurants(true);
@@ -108,16 +90,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 function detectUserLocation(manualClick) {
     const label = document.getElementById("detectedLocLabel");
     if (!navigator.geolocation) {
-        label.textContent = "Choose Indian City";
+        label.textContent = "SELECT AN INDIAN CITY";
         return;
     }
-    label.textContent = "Detecting GPS...";
+    label.textContent = "DETECTING GPS LOCATION...";
     navigator.geolocation.getCurrentPosition(
         async (pos) => {
             const { latitude, longitude } = pos.coords;
             const nearest = findNearestIndianCity(latitude, longitude);
             let areaText = nearest;
-
             try {
                 const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
                 const geo = await geoRes.json();
@@ -128,17 +109,15 @@ function detectUserLocation(manualClick) {
                 areaText = `Near ${nearest}`;
             }
 
-            label.textContent = `GPS: ${areaText}`;
+            label.textContent = `GPS: ${areaText.toUpperCase()}`;
             state.selectedCity = nearest;
             document.getElementById("citySelect").value = nearest;
-            const badge = document.getElementById("heroLocationBadge");
-            if (badge) badge.textContent = `Delivering in ${areaText} • 100+ Top Restaurants`;
             loadRestaurants(true);
             if (manualClick) showToast(`Location set to ${areaText}`);
         },
         () => {
-            label.textContent = "All India (GPS off)";
-            if (manualClick) showToast("Please allow location permission or pick a city");
+            label.textContent = "ALL INDIA — 840+ INDIAN KITCHENS";
+            if (manualClick) showToast("Allow GPS permission or pick an Indian city");
         },
         { timeout: 6000 }
     );
@@ -165,20 +144,13 @@ async function loadCities() {
             if (Array.isArray(apiCities) && apiCities.length) state.cities = apiCities;
         } catch {}
     }
-
     const select = document.getElementById("citySelect");
     state.cities.forEach((city) => {
         const opt = document.createElement("option");
         opt.value = city;
-        opt.textContent = `${city} (105+)`;
+        opt.textContent = `${city.toUpperCase()} (105+)`;
         select.appendChild(opt);
     });
-}
-
-function applyHeroSearch() {
-    state.searchQuery = document.getElementById("navSearchInput").value;
-    loadRestaurants(true);
-    document.getElementById("restaurants").scrollIntoView({ behavior: "smooth" });
 }
 
 function toggleFavFilter() {
@@ -254,40 +226,40 @@ function renderRestaurants() {
     let list = state.restaurants;
     if (state.favOnly) list = list.filter((r) => state.favorites.includes(r.id));
 
-    heading.textContent = state.selectedCity === "All India" ? "INDIAN" : state.selectedCity.toUpperCase();
-    count.textContent = `Showing ${list.length} of ${state.totalElements} restaurants`;
+    heading.textContent = state.selectedCity === "All India"
+        ? "INDIAN KITCHENS"
+        : `${state.selectedCity.toUpperCase()} KITCHENS`;
+    count.textContent = `SHOWING ${list.length} OF ${state.totalElements} RESTAURANTS`;
     loadMoreWrap.classList.toggle("hidden", !state.hasMore || state.favOnly);
 
     if (list.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:#1a1a1a;border-radius:8px;color:#9e9e9e;">No restaurants match your filters.</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:#fff;border-radius:8px;box-shadow:var(--shadow-xl-2);">No kitchens match your filter.</div>`;
         return;
     }
 
-    grid.innerHTML = list.map((r, idx) => {
+    grid.innerHTML = list.map((r) => {
         const isFav = state.favorites.includes(r.id);
         return `
-        <div class="dark-card ${idx === 0 ? "featured" : ""}" onclick="openMenuModal(${r.id})">
-            <div class="dark-card-img">
+        <article class="kitchen-card" onclick="openMenuModal(${r.id})">
+            <div class="kitchen-img-wrap">
                 <img src="${r.imageUrl}" alt="${r.name}" loading="lazy">
                 <button class="card-fav ${isFav ? "saved" : ""}" onclick="toggleFavorite(${r.id}, event)">${isFav ? "♥" : "♡"}</button>
                 <div class="card-rating">&#9733; ${r.rating}</div>
             </div>
-            <div class="dark-card-bar">
-                <div class="dark-card-name">${r.name}</div>
-                <div class="dark-card-price">₹${r.costForTwo}</div>
+            <h3 class="kitchen-title">${r.name}</h3>
+            <div class="kitchen-cuisine">${r.cuisineType}</div>
+            <div class="kitchen-meta">
+                <span>${r.area || r.city} &bull; ${r.deliveryTime} MIN</span>
+                <span>₹${r.costForTwo} FOR TWO</span>
             </div>
-            <div class="dark-card-sub">
-                <span>${r.area || r.city} &bull; ${r.deliveryTime} mins</span>
-                <span>${r.pureVeg ? "🌿 VEG" : r.offerTag || ""}</span>
-            </div>
-        </div>
+        </article>
         `;
     }).join("");
 }
 
 async function openMenuModal(restaurantId) {
     if (isStaticHost()) {
-        state.currentRestaurant = staticRestaurants.find((r) => r.id === restaurantId);
+        state.currentRestaurant = staticRestaurants.find((r) => r.id === restaurantId) || staticRestaurants[0];
     } else {
         const restRes = await fetch(`/api/restaurants/${restaurantId}`);
         state.currentRestaurant = await restRes.json();
@@ -326,14 +298,14 @@ function renderMenuItems() {
         return `
         <div class="menu-item-card">
             <div>
-                <div class="dish-flags">
-                    <span class="${item.veg ? "veg-dot" : "nonveg-dot"}"></span>
-                    ${item.bestseller ? `<span class="bestseller-tag">★ Bestseller</span>` : ""}
-                    <span style="font-size:0.75rem;color:#64748b;font-weight:600;">${item.category}</span>
-                </div>
-                <div class="dish-title">${item.itemName}</div>
+                <div class="dish-title">${item.veg ? "🟢" : "🔴"} ${item.itemName}</div>
                 <div class="dish-price">₹${Number(item.price).toFixed(2)}</div>
                 <div class="dish-desc">${item.description || ""}</div>
+                <div class="dish-tags">
+                    <span class="micro-tag">${item.category}</span>
+                    ${item.spice ? `<span class="micro-tag">${item.spice}</span>` : ""}
+                    ${item.kcal ? `<span class="micro-tag">${item.kcal}</span>` : ""}
+                </div>
             </div>
             <div class="dish-action">
                 <img src="${item.imageUrl}" alt="${item.itemName}" loading="lazy">
@@ -358,7 +330,7 @@ function addToCart(menuItemId) {
     else state.cart.push({ menuItemId: item.id, itemName: item.itemName, price: Number(item.price), veg: item.veg, restaurantId: state.currentRestaurant.id, restaurantName: state.currentRestaurant.name, quantity: 1 });
     updateCartUI();
     renderMenuItems();
-    showToast(`Added ${item.itemName} to cart`);
+    showToast(`Added ${item.itemName} to bag`);
 }
 
 function updateQty(menuItemId, delta) {
@@ -386,32 +358,60 @@ function closeCartDrawer() {
     document.getElementById("cartDrawer").classList.remove("open");
 }
 
+function applyCoupon() {
+    const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+    if (code === "BITE120" || code === "VEG50") {
+        state.couponCode = code;
+        showToast(`Coupon ${code} applied!`);
+    } else {
+        state.couponCode = "";
+        showToast("Try BITE120 (₹120 off above ₹299) or VEG50");
+    }
+    renderCartDrawer();
+}
+
 function renderCartDrawer() {
     const body = document.getElementById("cartBody");
     if (state.cart.length === 0) {
-        body.innerHTML = `<div style="text-align:center;padding:50px 10px;color:#64748b;"><div style="font-size:2.4rem;">🍽️</div><h3>Your cart is empty</h3></div>`;
+        body.innerHTML = `<div style="text-align:center;padding:50px 10px;color:#234386;"><h3>YOUR BAG IS EMPTY</h3><p style="font-size:13px;color:#333;margin-top:6px;">Select an Indian kitchen to add dishes.</p></div>`;
         return;
     }
+
     const subtotal = state.cart.reduce((s, c) => s + c.price * c.quantity, 0);
-    const deliveryFee = subtotal >= 499 ? 0 : 35;
-    const gst = +(subtotal * 0.05).toFixed(2);
-    const total = +(subtotal + deliveryFee + gst).toFixed(2);
+    let discount = 0;
+    if (state.couponCode === "BITE120" && subtotal >= 299) discount = 120;
+    else if (state.couponCode === "VEG50" && state.cart.every((c) => c.veg)) discount = 50;
+
+    const discountedSub = Math.max(0, subtotal - discount);
+    const deliveryFee = discountedSub >= 499 ? 0 : 35;
+    const gst = +(discountedSub * 0.05).toFixed(2);
+    const total = +(discountedSub + deliveryFee + gst).toFixed(2);
     const defaultAddress = state.user ? `${state.user.address}, ${state.user.city}` : `Indiranagar, ${state.selectedCity === "All India" ? "Bengaluru" : state.selectedCity}`;
 
     body.innerHTML = `
-        <div style="font-weight:800;margin-bottom:12px;color:#fc8019;">Ordering from ${state.cart[0].restaurantName}</div>
+        <div class="eyebrow">ORDERING FROM ${state.cart[0].restaurantName}</div>
         ${state.cart.map((c) => `
             <div class="cart-item-row">
-                <div><div style="font-weight:600;">${c.itemName}</div><div style="font-size:0.82rem;color:#64748b;">₹${c.price.toFixed(2)} &times; ${c.quantity}</div></div>
+                <div><div style="font-weight:600;color:#234386;">${c.itemName}</div><div style="font-size:12px;color:#444;">₹${c.price.toFixed(2)} &times; ${c.quantity}</div></div>
                 <div class="stepper"><button onclick="updateQty(${c.menuItemId}, -1)">-</button><span>${c.quantity}</span><button onclick="updateQty(${c.menuItemId}, 1)">+</button></div>
             </div>
         `).join("")}
+
+        <div style="margin-top:14px;">
+            <div class="coupon-row">
+                <input id="couponInput" class="checkout-input" value="${state.couponCode}" placeholder="Coupon: BITE120 or VEG50">
+                <button class="btn-orange-outline" style="padding:8px 14px;" onclick="applyCoupon()">APPLY</button>
+            </div>
+        </div>
+
         <div class="bill-box">
             <div class="bill-row"><span>Item Subtotal</span><span>₹${subtotal.toFixed(2)}</span></div>
+            ${discount > 0 ? `<div class="bill-row" style="color:#ed7328;font-weight:600;"><span>Promo (${state.couponCode})</span><span>-₹${discount.toFixed(2)}</span></div>` : ""}
             <div class="bill-row"><span>Delivery Fee</span><span>₹${deliveryFee.toFixed(2)}</span></div>
             <div class="bill-row"><span>GST (5%)</span><span>₹${gst.toFixed(2)}</span></div>
-            <div class="bill-row bill-total"><span>To Pay</span><span>₹${total.toFixed(2)}</span></div>
+            <div class="bill-row bill-total"><span>Total To Pay</span><span>₹${total.toFixed(2)}</span></div>
         </div>
+
         <div style="display:flex;flex-direction:column;gap:10px;">
             <input id="checkoutAddress" class="checkout-input" value="${defaultAddress}">
             <select id="checkoutPayment" class="checkout-input">
@@ -419,7 +419,7 @@ function renderCartDrawer() {
                 <option value="CARD">Credit / Debit Card</option>
                 <option value="COD">Cash on Delivery</option>
             </select>
-            <button class="btn-primary full" onclick="placeOrder()">Place Order &bull; ₹${total.toFixed(2)}</button>
+            <button class="btn-indigo full" onclick="placeOrder()">PLACE ORDER &bull; ₹${total.toFixed(2)}</button>
         </div>
     `;
 }
@@ -428,7 +428,7 @@ async function placeOrder() {
     if (!state.user) {
         closeCartDrawer();
         openAuthModal();
-        showToast("Please sign in to place your order");
+        showToast("Sign in to place your order");
         return;
     }
     if (isStaticHost()) {
@@ -447,6 +447,7 @@ async function placeOrder() {
         previewOrders.unshift(order);
         localStorage.setItem("bitebox_preview_orders", JSON.stringify(previewOrders));
         state.cart = [];
+        state.couponCode = "";
         updateCartUI();
         closeCartDrawer();
         closeModal("menuModal");
@@ -467,6 +468,7 @@ async function placeOrder() {
     });
     const order = await res.json();
     state.cart = [];
+    state.couponCode = "";
     updateCartUI();
     closeCartDrawer();
     closeModal("menuModal");
@@ -489,10 +491,10 @@ async function checkSession() {
 function updateAuthButton() {
     const btn = document.getElementById("authBtn");
     if (state.user) {
-        btn.textContent = `👤 ${state.user.fullName.split(" ")[0]} (Logout)`;
+        btn.textContent = `${state.user.fullName.split(" ")[0].toUpperCase()} (LOGOUT)`;
         btn.onclick = logout;
     } else {
-        btn.textContent = "👤 Sign In";
+        btn.textContent = "SIGN IN";
         btn.onclick = openAuthModal;
     }
 }
@@ -513,13 +515,13 @@ async function handleLogin(e) {
     if (isStaticHost()) {
         state.user = { id: 1, fullName: "Indranil Soma", email: document.getElementById("loginEmail").value, address: "100 Feet Road, Indiranagar", city: "Bengaluru" };
         localStorage.setItem("bitebox_preview_user", JSON.stringify(state.user));
-        updateAuthButton(); closeModal("authModal"); showToast(`Welcome back, ${state.user.fullName}!`);
+        updateAuthButton(); closeModal("authModal"); showToast(`Welcome back, ${state.user.fullName}`);
         return;
     }
     const res = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: document.getElementById("loginEmail").value, password: document.getElementById("loginPassword").value }) });
     const data = await res.json();
     if (!res.ok) { document.getElementById("loginError").textContent = data.error || "Login failed"; return; }
-    state.user = data; updateAuthButton(); closeModal("authModal"); showToast(`Welcome back, ${data.fullName}!`);
+    state.user = data; updateAuthButton(); closeModal("authModal"); showToast(`Welcome back, ${data.fullName}`);
 }
 async function handleRegister(e) {
     e.preventDefault();
@@ -541,7 +543,7 @@ async function logout() {
 }
 
 async function openOrdersModal() {
-    if (!state.user) { openAuthModal(); showToast("Sign in to view your orders"); return; }
+    if (!state.user) { openAuthModal(); showToast("Sign in to view orders"); return; }
     document.getElementById("ordersModal").classList.add("open");
     await loadMyOrders();
 }
@@ -550,7 +552,7 @@ async function loadMyOrders() {
     const orders = isStaticHost() ? previewOrders : await (await fetch("/api/orders/my")).json();
     const container = document.getElementById("ordersListContainer");
     if (!Array.isArray(orders) || orders.length === 0) {
-        container.innerHTML = `<p style="text-align:center;padding:30px;color:#64748b;">No orders placed yet.</p>`;
+        container.innerHTML = `<p style="text-align:center;padding:30px;color:#333;">No orders placed yet.</p>`;
         return;
     }
     const stages = ["CONFIRMED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
@@ -560,9 +562,9 @@ async function loadMyOrders() {
         return `
         <div class="order-card">
             <div class="order-head"><div><strong>${o.restaurant.name}</strong> &bull; ${o.orderNumber}</div><div><strong>₹${Number(o.totalAmount).toFixed(2)}</strong></div></div>
-            <div style="font-size:0.84rem;color:#64748b;">${o.items.map((i) => `${i.itemName} &times; ${i.quantity}`).join(", ")}</div>
+            <div style="font-size:13px;color:#333;">${o.items.map((i) => `${i.itemName} &times; ${i.quantity}`).join(", ")}</div>
             <div class="tracker">${stages.map((s, i) => `<div class="step ${i < idx ? "done" : (i === idx ? (o.status === "DELIVERED" ? "done" : "current") : "")}">${labels[i]}</div>`).join("")}</div>
-            ${o.status !== "DELIVERED" ? `<button class="btn-outline" onclick="advanceOrder(${o.id})">⚡ Simulate Next Delivery Stage</button>` : `<span style="color:#16a34a;font-weight:700;font-size:0.85rem;">✓ Delivered</span>`}
+            ${o.status !== "DELIVERED" ? `<button class="btn-orange-outline" style="padding:8px 16px;" onclick="advanceOrder(${o.id})">SIMULATE NEXT STAGE &rarr;</button>` : `<span style="color:#2e7d32;font-weight:600;font-size:13px;">✓ Delivered</span>`}
         </div>`;
     }).join("");
 }
@@ -596,11 +598,11 @@ async function openInsightsModal() {
     const maxCity = Math.max(1, ...Object.values(data.restaurantsByCity || { a: 1 }));
     document.getElementById("insightsContainer").innerHTML = `
         <div class="kpi-grid">
-            <div class="kpi-card"><span>Indian Restaurants</span><h3>${data.totalRestaurants}</h3></div>
+            <div class="kpi-card"><span>Indian Kitchens</span><h3>${data.totalRestaurants}</h3></div>
             <div class="kpi-card"><span>Total Orders</span><h3>${data.totalOrders}</h3></div>
             <div class="kpi-card"><span>Total Revenue</span><h3>₹${Number(data.totalRevenue).toFixed(2)}</h3></div>
         </div>
-        <h4 style="margin-bottom:10px;">Restaurants by Indian City (105+ per city)</h4>
+        <h4 style="margin-bottom:10px;color:#234386;">KITCHENS BY INDIAN CITY</h4>
         ${Object.entries(data.restaurantsByCity).map(([city, cnt]) => `
             <div class="bar-row"><div class="bar-label"><span>${city}</span><span>${cnt}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(cnt / maxCity) * 100}%"></div></div></div>
         `).join("")}

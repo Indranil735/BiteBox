@@ -3,182 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BiteBox — Indian Food Delivery</title>
+    <title>BiteBox — Artisan Indian Food Delivery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Jost:wght@400;500;600&family=Oswald:wght@400;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Top Navigation (Matching Uploaded Dark Gold Theme) -->
+    <!-- Top Navigation Bar (Pa'lais Editorial Layout) -->
     <header class="navbar">
         <div class="nav-inner">
-            <div class="nav-links">
-                <a href="#promotions" class="nav-link gold">PROMOTIONS</a>
-                <a href="#restaurants" class="nav-link active" id="navRestaurantsLink">Restaurants</a>
-                <a href="#vision" class="nav-link">Benefits &amp; Future</a>
-                <button class="nav-link-btn" onclick="openOrdersModal()">Orders</button>
-                <button class="nav-link-btn" onclick="openInsightsModal()">Insights</button>
-            </div>
+            <a href="#" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+                <span class="brand-mark">BiteBox</span>
+                <span class="brand-sub">INDIA</span>
+            </a>
+
+            <nav class="nav-center" aria-label="Primary Navigation">
+                <a href="#inspired" class="nav-item">GET INSPIRED</a>
+                <a href="#kitchens" class="nav-item">OUR KITCHENS</a>
+                <a href="#vision" class="nav-item">FOR A BETTER WORLD</a>
+                <button class="nav-item nav-btn-reset" onclick="openOrdersModal()">ORDERS</button>
+                <button class="nav-item nav-btn-reset" onclick="openInsightsModal()">INSIGHTS</button>
+            </nav>
 
             <div class="nav-right">
-                <div class="location-pill">
-                    <button class="gps-btn" onclick="detectUserLocation(true)" title="Auto-detect GPS location">📍</button>
-                    <span id="detectedLocLabel" class="loc-text">Detecting...</span>
+                <div class="locator-pill" title="Auto-detected GPS city">
+                    <button class="gps-trigger" onclick="detectUserLocation(true)" aria-label="Detect GPS location">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#234386" stroke-width="2">
+                            <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                            <circle cx="12" cy="11" r="2.2"/>
+                        </svg>
+                    </button>
                     <select id="citySelect" aria-label="Select Indian City">
-                        <option value="All India">All India (840+)</option>
+                        <option value="All India">ALL INDIA (840)</option>
                     </select>
                 </div>
 
-                <div class="search-wrap">
-                    <span class="search-ico">🔍</span>
-                    <input type="text" id="navSearchInput" placeholder="Search Indian food..." />
-                </div>
-
-                <button class="icon-btn" id="authBtn" onclick="openAuthModal()" title="Sign In">👤</button>
-                <button class="icon-btn bag-btn" onclick="openCartDrawer()" title="Cart">
-                    🛍️ <span class="bag-badge" id="cartCount">0</span>
+                <button class="nav-icon-pill" id="authBtn" onclick="openAuthModal()">SIGN IN</button>
+                <button class="btn-indigo-sm" onclick="openCartDrawer()">
+                    BAG (<span id="cartCount">0</span>)
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Showcase (Exact Match to Screen 1 of Uploaded Theme) -->
-    <section class="hero" id="promotions">
-        <video class="hero-video" autoplay muted loop playsinline
-               poster="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1600&q=80">
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-preparing-food-in-a-pan-on-a-stove-43374-large.mp4" type="video/mp4">
-        </video>
-        <div class="hero-scrim"></div>
+    <!-- Hero Section with Organic Flowing SVG Blob Divider (Cream Paper Canvas) -->
+    <section class="hero">
+        <!-- Botanical Line-Art SVG Bleeding Off Edges -->
+        <svg class="botanical-art hero-botanical-left" viewBox="0 0 220 320" fill="none" aria-hidden="true">
+            <path d="M30 300 C40 210, 90 150, 140 60" stroke="#6aa8dc" stroke-width="1.4"/>
+            <path d="M72 205 C35 185, 22 150, 50 130 C75 150, 82 180, 72 205 Z" stroke="#234386" stroke-width="1.3"/>
+            <path d="M98 155 C135 145, 165 110, 145 85 C120 95, 102 128, 98 155 Z" stroke="#234386" stroke-width="1.3"/>
+            <path d="M115 112 C88 85, 92 50, 118 42 C135 62, 130 92, 115 112 Z" stroke="#6aa8dc" stroke-width="1.3"/>
+            <circle cx="152" cy="48" r="14" stroke="#234386" stroke-width="1.2"/>
+            <path d="M45 250 C15 245, 8 215, 28 202 C48 215, 55 235, 45 250 Z" stroke="#6aa8dc" stroke-width="1.2"/>
+        </svg>
 
-        <div class="hero-inner">
-            <div class="hero-price-top">
-                <div class="hero-price" id="heroPrice">₹320</div>
-                <div class="hero-limited" id="heroLimited">ONLY FOR LIMITED TIME &bull; FLAT 20% OFF</div>
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div class="eyebrow" id="detectedLocLabel">AUTO-DETECTING INDIAN CITY...</div>
+                <h1 class="hero-headline">AUTHENTIC<br>INDIAN FLAVOURS</h1>
+                <p class="script-tagline">The future of Indian dining — today</p>
+                <p class="hero-copy">
+                    Crafted like an heirloom recipe journal and engineered with Spring Boot, Hibernate JPA &amp; MySQL.
+                    Explore 840+ curated Indian kitchens across 8 iconic cities with instant GPS matching.
+                </p>
+
+                <div class="hero-search-row">
+                    <input type="text" id="navSearchInput" class="editorial-input" placeholder="Search biryani, masala dosa, area or kitchen...">
+                </div>
+
+                <div class="hero-ctas">
+                    <a href="#kitchens" class="btn-indigo">EXPLORE KITCHENS</a>
+                    <a href="#vision" class="btn-orange-outline">MEET BITEBOX <span aria-hidden="true">&rarr;</span></a>
+                </div>
             </div>
 
-            <div class="hero-stage">
-                <button class="carousel-arrow" onclick="prevHeroSlide()" aria-label="Previous dish">&#8249;</button>
+            <div class="hero-right">
+                <!-- Organic Flowing Blob Shapes: Honey Gold on top, Mint Sage on bottom (Solid Fills) -->
+                <svg class="hero-blob-gold" viewBox="0 0 420 380" aria-hidden="true">
+                    <path fill="#ffc400" d="M62.5,58.3C118.4,15.6,216.8,-11.4,289.2,24.8C361.6,61,408,160.4,392.3,239.1C376.6,317.8,298.8,375.8,215.2,374.1C131.6,372.4,42.2,311,16.1,231.9C-10,152.8,6.6,101,62.5,58.3Z"/>
+                </svg>
+                <svg class="hero-blob-sage" viewBox="0 0 380 340" aria-hidden="true">
+                    <path fill="#a2d3a6" d="M54.2,49.8C107.8,7.4,199.4,-8.9,268.2,26.1C337,61.1,383,147.4,361.8,221.6C340.6,295.8,252.2,357.9,169.3,341.2C86.4,324.5,9,229,4.2,148.2C-0.6,67.4,0.6,92.2,54.2,49.8Z"/>
+                </svg>
 
-                <div class="hero-center">
-                    <h1 class="hero-giant-title" id="heroGiantTitle">BITEBOX</h1>
-                    <div class="hero-dish-frame">
-                        <img id="heroDishImg" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80" alt="Featured Indian Dish">
+                <!-- Featured Hero Dish Plate + Video Accent -->
+                <div class="hero-plate-card">
+                    <video class="hero-plate-video" autoplay muted loop playsinline
+                           poster="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-preparing-food-in-a-pan-on-a-stove-43374-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="plate-caption">
+                        <span class="eyebrow-sm">SIGNATURE BATCH</span>
+                        <strong>Meghana Special Biryani &bull; ₹320</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minimal Scroll Indicator (48px Deep Indigo Circle) -->
+        <a href="#inspired" class="scroll-indicator" aria-label="Scroll to dishes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#234386" stroke-width="1.6">
+                <path d="M6 9l6 6 6-6"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Organic Section Divider Curve: Cream Paper -> Burnt Orange -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ed7328" d="M0,64 C240,140 480,0 720,56 C960,112 1200,20 1440,72 L1440,140 L0,140 Z"/>
+        </svg>
+    </div>
+
+    <!-- Full-Bleed Burnt Orange Band: Incredible Indian Recipes / Signature Dishes -->
+    <section class="orange-band" id="inspired">
+        <div class="band-inner">
+            <div class="band-header">
+                <span class="eyebrow light">CURATED BY INDIAN CHEFS</span>
+                <h2 class="band-heading">INCREDIBLE RECIPES &amp; DISHES</h2>
+                <p class="script-tagline light">Warm spices, slow-cooked daily</p>
+            </div>
+
+            <div class="recipe-carousel" id="recipeCarousel">
+                <article class="recipe-card" onclick="openMenuModal(1)">
+                    <div class="recipe-photo-wrap">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80" alt="Hyderabadi Dum Biryani" loading="lazy">
+                        <div class="recipe-overlay">
+                            <span class="eyebrow-badge">⏱ 28 MIN</span>
+                            <h3>MEGHANA SPECIAL BIRYANI</h3>
+                        </div>
+                    </div>
+                    <div class="recipe-body">
+                        <p>Fragrant basmati rice layered with spiced boneless chicken &amp; saffron.</p>
+                        <div class="recipe-meta">
+                            <span>BENGALURU</span>
+                            <strong>₹320</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="recipe-card" onclick="openMenuModal(2)">
+                    <div class="recipe-photo-wrap">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=700&q=80" alt="Benne Masala Dosa" loading="lazy">
+                        <div class="recipe-overlay">
+                            <span class="eyebrow-badge">⏱ 22 MIN &bull; VEG</span>
+                            <h3>BENNE MASALA DOSA</h3>
+                        </div>
+                    </div>
+                    <div class="recipe-body">
+                        <p>Crisp golden dosa roasted in white butter with spiced potato palya.</p>
+                        <div class="recipe-meta">
+                            <span>BASAVANAGUDI</span>
+                            <strong>₹110</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="recipe-card" onclick="openMenuModal(4)">
+                    <div class="recipe-photo-wrap">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80" alt="Mughlai Kebabs" loading="lazy">
+                        <div class="recipe-overlay">
+                            <span class="eyebrow-badge">⏱ 35 MIN</span>
+                            <h3>OLD DELHI BUTTER CHICKEN</h3>
+                        </div>
+                    </div>
+                    <div class="recipe-body">
+                        <p>Charcoal-grilled tandoori chicken simmered in velvety makhani gravy.</p>
+                        <div class="recipe-meta">
+                            <span>JAMA MASJID</span>
+                            <strong>₹390</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="recipe-card" onclick="openMenuModal(5)">
+                    <div class="recipe-photo-wrap">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80" alt="Amul Butter Pav Bhaji" loading="lazy">
+                        <div class="recipe-overlay">
+                            <span class="eyebrow-badge">⏱ 24 MIN &bull; VEG</span>
+                            <h3>AMUL BUTTER PAV BHAJI</h3>
+                        </div>
+                    </div>
+                    <div class="recipe-body">
+                        <p>Mumbai-style spiced vegetable mash with toasted buttery pavs.</p>
+                        <div class="recipe-meta">
+                            <span>MUMBAI</span>
+                            <strong>₹190</strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="band-cta">
+                <a href="#kitchens" class="btn-indigo">CHECK OUT ALL 840+ KITCHENS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic Section Divider Curve: Burnt Orange -> Cream Paper -->
+    <div class="wave-divider flip-orange">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#fbf9f6" d="M0,40 C320,130 620,0 960,80 C1180,128 1340,45 1440,30 L1440,140 L0,140 Z"/>
+        </svg>
+    </div>
+
+    <!-- Main 840+ Indian Kitchens Directory on Cream Paper Canvas -->
+    <main class="kitchens-section" id="kitchens">
+        <!-- Botanical Line-Art Accent -->
+        <svg class="botanical-art section-botanical-right" viewBox="0 0 220 260" fill="none" aria-hidden="true">
+            <path d="M180 240 C150 175, 110 120, 65 40" stroke="#6aa8dc" stroke-width="1.3"/>
+            <path d="M125 140 C165 128, 192 92, 168 72 C142 84, 128 114, 125 140 Z" stroke="#234386" stroke-width="1.3"/>
+            <path d="M98 96 C62 84, 48 52, 74 36 C96 48, 106 76, 98 96 Z" stroke="#234386" stroke-width="1.3"/>
+            <circle cx="54" cy="28" r="10" stroke="#6aa8dc" stroke-width="1.2"/>
+        </svg>
+
+        <div class="container">
+            <div class="section-header-center">
+                <span class="eyebrow">105+ KITCHENS IN EVERY INDIAN CITY</span>
+                <h2 class="section-heading" id="restaurantsHeading">INDIAN KITCHENS</h2>
+                <p class="script-tagline">Hand-picked restaurants near you</p>
+                <div class="result-count" id="resultCount">Loading restaurants...</div>
+            </div>
+
+            <!-- Editorial Controls -->
+            <div class="controls-bar">
+                <div class="cuisine-pills" id="mindGrid">
+                    <button class="tag-pill active" data-cuisine="All">ALL</button>
+                    <button class="tag-pill" data-cuisine="Biryani">BIRYANI</button>
+                    <button class="tag-pill" data-cuisine="South Indian">SOUTH INDIAN</button>
+                    <button class="tag-pill" data-cuisine="North Indian">NORTH INDIAN</button>
+                    <button class="tag-pill" data-cuisine="Mughlai">MUGHLAI</button>
+                    <button class="tag-pill" data-cuisine="Street Food">STREET FOOD</button>
+                    <button class="tag-pill" data-cuisine="Burgers">BURGERS</button>
+                    <button class="tag-pill" data-cuisine="Desserts">DESSERTS</button>
+                </div>
+
+                <div class="filter-actions">
+                    <select id="sortSelect" class="editorial-select" aria-label="Sort kitchens">
+                        <option value="relevance">SORT: RELEVANCE</option>
+                        <option value="rating">RATING: HIGH TO LOW</option>
+                        <option value="deliveryTime">FASTEST DELIVERY</option>
+                        <option value="costLow">COST: LOW TO HIGH</option>
+                        <option value="costHigh">COST: HIGH TO LOW</option>
+                    </select>
+                    <label class="veg-toggle">
+                        <input type="checkbox" id="pureVegToggle">
+                        <span class="veg-box"></span>
+                        <span>PURE VEG</span>
+                    </label>
+                    <button class="tag-pill" id="favFilterBtn" onclick="toggleFavFilter()">♥ SAVED</button>
+                </div>
+            </div>
+
+            <!-- Pure White Cards on Cream Paper Canvas -->
+            <div class="kitchen-grid" id="restaurantGrid"></div>
+
+            <div class="load-more-wrap" id="loadMoreWrap">
+                <button class="btn-indigo" id="loadMoreBtn" onclick="loadMoreRestaurants()">LOAD MORE KITCHENS</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- For A Better World: Benefits & Future Vision (Pa'lais Editorial 2-Column Split) -->
+    <section class="vision-section" id="vision">
+        <div class="container">
+            <div class="vision-grid">
+                <div class="vision-visual">
+                    <svg class="vision-blob" viewBox="0 0 380 340" aria-hidden="true">
+                        <path fill="#ffc400" d="M62,48C118,10,210,-8,278,28C346,64,380,152,356,226C332,300,248,342,166,334C84,326,14,268,6,192C-2,116,12,84,62,48Z"/>
+                    </svg>
+                    <div class="vision-panel">
+                        <span class="eyebrow">ARCHITECTURE &amp; PRODUCT VISION</span>
+                        <h2 class="section-heading sm">BUILT FOR A BETTER FOOD WORLD</h2>
+                        <p class="script-tagline">Honest technology, authentic Indian kitchens</p>
+                        <p class="vision-lead">
+                            BiteBox bridges full-stack Java engineering (Spring Boot 3, Hibernate ORM, MySQL) with
+                            transparent delivery economics—empowering local Indian kitchens while giving diners instant GPS discovery.
+                        </p>
+                        <div class="vision-stats">
+                            <div><strong>840+</strong><span>Indian Kitchens</span></div>
+                            <div><strong>8</strong><span>Metro Cities</span></div>
+                            <div><strong>5%</strong><span>Flat GST Billing</span></div>
+                        </div>
                     </div>
                 </div>
 
-                <button class="carousel-arrow" onclick="nextHeroSlide()" aria-label="Next dish">&#8250;</button>
-            </div>
-
-            <div class="hero-bottom-grid">
-                <div class="hero-socials">
-                    <span class="social-dot">𝕏</span>
-                    <span class="social-dot">f</span>
-                    <span class="social-dot">◎</span>
-                </div>
-
-                <div class="hero-feature-info">
-                    <h2 class="feature-title" id="heroFeatureTitle">MEGHANA SPECIAL BIRYANI</h2>
-                    <div class="gold-line"></div>
-                    <p class="feature-desc" id="heroFeatureDesc">Fragrant long-grain basmati rice layered with signature Indian spices, slow-cooked fresh to order across 840+ Indian kitchens.</p>
-                    <div class="feature-actions">
-                        <button class="order-now-btn" onclick="scrollToRestaurants()">ORDER NOW</button>
+                <div class="vision-cards-col">
+                    <div class="editorial-card">
+                        <span class="eyebrow">BENEFITS TODAY</span>
+                        <h3>WHY DINERS LOVE BITEBOX</h3>
+                        <ul>
+                            <li><strong>Auto GPS City Detection:</strong> Instant neighbourhood &amp; nearest Indian city matching.</li>
+                            <li><strong>Live MySQL Order Lifecycle:</strong> 4-stage tracking persisted cleanly with Hibernate JPA.</li>
+                            <li><strong>Smart Promo Coupons:</strong> Apply <code>BITE120</code> (₹120 off) or <code>VEG50</code> directly in your bag.</li>
+                            <li><strong>Dietary &amp; Spice Clarity:</strong> Pure Veg filters, kcal estimates &amp; spice tags on every dish.</li>
+                        </ul>
                     </div>
-                </div>
 
-                <div class="hero-lang">
-                    <span class="active">EN</span> | <span>HI</span> | <span>IN</span>
+                    <div class="editorial-card">
+                        <span class="eyebrow">FUTURE ROADMAP</span>
+                        <h3>WHERE BITEBOX GOES NEXT</h3>
+                        <ul>
+                            <li><strong>AI Taste Concierge:</strong> Regional Indian dish matching by spice tolerance &amp; season.</li>
+                            <li><strong>15-Min Express Tiffin:</strong> Zero-wait local breakfast &amp; lunch cloud hubs.</li>
+                            <li><strong>EV &amp; Zero-Plastic Fleet:</strong> Biodegradable packaging &amp; electric bike routing.</li>
+                            <li><strong>Multilingual Voice Ordering:</strong> Order effortlessly in Hindi, Kannada, Tamil, Telugu &amp; more.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Indian Restaurants & Menu Grid (Exact Match to Screen 2 of Uploaded Theme) -->
-    <main class="main-wrap" id="restaurants">
-        <div class="section-title-stack">
-            <h2 class="stack-bold" id="restaurantsHeading">INDIAN</h2>
-            <div class="stack-thin">KITCHENS</div>
-            <p class="result-count" id="resultCount">Loading 840+ Indian restaurants...</p>
-        </div>
+    <!-- Organic Wave: Cream Paper -> Deep Indigo Footer -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#234386" d="M0,48 C280,115 620,10 940,68 C1160,106 1320,38 1440,54 L1440,120 L0,120 Z"/>
+        </svg>
+    </div>
 
-        <!-- Dark Gold Filter & Cuisine Bar -->
-        <div class="controls-bar">
-            <div class="cuisine-pills" id="mindGrid">
-                <button class="c-pill active" data-cuisine="All">ALL</button>
-                <button class="c-pill" data-cuisine="Biryani">BIRYANI</button>
-                <button class="c-pill" data-cuisine="South Indian">SOUTH INDIAN</button>
-                <button class="c-pill" data-cuisine="North Indian">NORTH INDIAN</button>
-                <button class="c-pill" data-cuisine="Mughlai">MUGHLAI</button>
-                <button class="c-pill" data-cuisine="Street Food">STREET FOOD</button>
-                <button class="c-pill" data-cuisine="Burgers">BURGERS</button>
-                <button class="c-pill" data-cuisine="Desserts">DESSERTS</button>
+    <footer class="footer-indigo">
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-brand">BiteBox</div>
+                <p class="footer-sub">Full-Stack Java Platform &bull; Spring Boot 3 + Hibernate JPA + MySQL</p>
             </div>
-
-            <div class="filter-actions">
-                <select id="sortSelect" class="dark-select" aria-label="Sort restaurants">
-                    <option value="relevance">SORT: RELEVANCE</option>
-                    <option value="rating">RATING: HIGH TO LOW</option>
-                    <option value="deliveryTime">FASTEST DELIVERY</option>
-                    <option value="costLow">COST: LOW TO HIGH</option>
-                    <option value="costHigh">COST: HIGH TO LOW</option>
-                </select>
-                <label class="veg-switch">
-                    <input type="checkbox" id="pureVegToggle">
-                    <span class="veg-box"></span>
-                    <span>PURE VEG</span>
-                </label>
-                <button class="c-pill" id="favFilterBtn" onclick="toggleFavFilter()">♥ SAVED</button>
+            <div class="footer-cities">
+                BENGALURU &bull; MUMBAI &bull; DELHI &bull; HYDERABAD &bull; CHENNAI &bull; KOLKATA &bull; PUNE &bull; JAIPUR
             </div>
         </div>
+    </footer>
 
-        <!-- Dark Studio Cards Grid -->
-        <div class="dark-grid" id="restaurantGrid"></div>
-
-        <!-- Gold Down Chevron Load More (Matching Screen 2) -->
-        <div class="load-more-wrap" id="loadMoreWrap">
-            <button class="chevron-down-btn" id="loadMoreBtn" onclick="loadMoreRestaurants()" title="Show More Restaurants">&#8964;</button>
-            <div class="load-more-label">LOAD MORE RESTAURANTS</div>
-        </div>
-
-        <!-- Benefits & Future Vision Section -->
-        <section class="vision-section" id="vision">
-            <div class="section-title-stack">
-                <h2 class="stack-bold">BITEBOX</h2>
-                <div class="stack-thin">BENEFITS &amp; FUTURE</div>
-            </div>
-
-            <div class="vision-grid">
-                <div class="vision-card">
-                    <h3>BENEFITS OF BITEBOX</h3>
-                    <ul>
-                        <li><strong>Auto GPS City Detection:</strong> Instantly detects your Indian city &amp; neighbourhood for hyperlocal restaurant discovery.</li>
-                        <li><strong>840+ Indian Restaurants:</strong> 105+ curated kitchens per city across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Kolkata, Pune &amp; Jaipur.</li>
-                        <li><strong>Spring Boot + Hibernate + MySQL:</strong> Enterprise Java backend with real-time order persistence and 4-stage tracking.</li>
-                        <li><strong>Transparent Billing:</strong> Clear 5% GST, free delivery above ₹499, and UPI / Card / COD checkout.</li>
-                    </ul>
-                </div>
-
-                <div class="vision-card gold-border">
-                    <h3>FUTURE ROADMAP (2027+)</h3>
-                    <ul>
-                        <li><strong>AI Taste Concierge:</strong> Smart Indian dish recommendations tailored to spice preference, time of day, and weather.</li>
-                        <li><strong>15-Min Express Cloud Kitchens:</strong> Ultra-fast hot tiffin, dosa, and biryani delivery across metro hubs.</li>
-                        <li><strong>EV &amp; Autonomous Green Fleet:</strong> Zero-emission electric delivery bikes and smart routing.</li>
-                        <li><strong>Nutrition &amp; Voice Ordering:</strong> Real-time calorie visualization and voice ordering in 10+ Indian languages.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Restaurant Menu Modal -->
+    <!-- Menu Modal -->
     <div class="modal-backdrop" id="menuModal">
         <div class="modal-card modal-large">
             <button class="modal-close" onclick="closeModal('menuModal')">&times;</button>
             <div id="menuModalHeader" class="menu-banner"></div>
             <div class="menu-toolbar">
-                <h3>MENU ITEMS</h3>
-                <label class="veg-switch">
+                <h3>KITCHEN MENU</h3>
+                <label class="veg-toggle">
                     <input type="checkbox" id="menuVegToggle" onchange="reloadCurrentMenu()">
                     <span class="veg-box"></span>
                     <span>VEG ONLY</span>
@@ -188,7 +353,7 @@
         </div>
     </div>
 
-    <!-- Slide-Over Cart Drawer -->
+    <!-- Slide-Over Cart & Coupon Checkout Drawer -->
     <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCartDrawer()"></div>
     <aside class="cart-drawer" id="cartDrawer">
         <div class="drawer-header">
@@ -208,12 +373,12 @@
             </div>
 
             <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
-                <p class="auth-sub">Sign in to order from 840+ Indian restaurants.</p>
+                <p class="auth-sub">Sign in to order from 840+ Indian kitchens.</p>
                 <input type="email" id="loginEmail" placeholder="Email address" required>
                 <input type="password" id="loginPassword" placeholder="Password" required>
                 <div id="loginError" class="form-error"></div>
-                <button type="submit" class="order-now-btn full">SIGN IN</button>
-                <button type="button" class="c-pill full" onclick="fillDemoLogin()">⚡ USE DEMO ACCOUNT (indra@bitebox.in)</button>
+                <button type="submit" class="btn-indigo full">SIGN IN</button>
+                <button type="button" class="btn-orange-outline full" onclick="fillDemoLogin()">USE DEMO ACCOUNT &rarr;</button>
             </form>
 
             <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
@@ -234,7 +399,7 @@
                     <option value="Jaipur">Jaipur</option>
                 </select>
                 <div id="regError" class="form-error"></div>
-                <button type="submit" class="order-now-btn full">CREATE ACCOUNT</button>
+                <button type="submit" class="btn-indigo full">CREATE ACCOUNT</button>
             </form>
         </div>
     </div>
@@ -256,21 +421,14 @@
         <div class="modal-card modal-large">
             <button class="modal-close" onclick="closeModal('insightsModal')">&times;</button>
             <div class="modal-title-bar">
-                <h2>BITEBOX INDIA — LIVE ANALYTICS</h2>
-                <p>840+ Indian restaurants across 8 metro cities</p>
+                <h2>BITEBOX INDIA — ANALYTICS</h2>
+                <p>840+ Indian kitchens across 8 metro cities</p>
             </div>
             <div id="insightsContainer"></div>
         </div>
     </div>
 
     <div id="toast" class="toast"></div>
-
-    <footer class="footer">
-        <div class="footer-inner">
-            <div>BITEBOX INDIA &bull; SPRING BOOT + HIBERNATE + MYSQL</div>
-            <div>BENGALURU &bull; MUMBAI &bull; DELHI &bull; HYDERABAD &bull; CHENNAI &bull; KOLKATA &bull; PUNE &bull; JAIPUR</div>
-        </div>
-    </footer>
 
     <script src="js/app.js"></script>
 </body>
