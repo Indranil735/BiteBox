@@ -40,9 +40,7 @@
                 </div>
 
                 <button class="nav-icon-pill" id="authBtn" onclick="openAuthModal()">SIGN IN</button>
-                <button class="btn-indigo-sm" onclick="openCartDrawer()">
-                    BAG (<span id="cartCount">0</span>)
-                </button>
+                <button class="btn-indigo-sm" onclick="openCartDrawer()">BAG (<span id="cartCount">0</span>)</button>
             </div>
         </div>
     </header>
@@ -61,12 +59,12 @@
 
         <div class="hero-grid">
             <div class="hero-left">
-                <div class="eyebrow" id="detectedLocLabel">AUTO-DETECTING INDIAN CITY...</div>
+                <div class="eyebrow" id="detectedLocLabel">AUTO-DETECTING YOUR LOCATION...</div>
                 <h1 class="hero-headline">AUTHENTIC<br>INDIAN FLAVOURS</h1>
-                <p class="script-tagline">The future of Indian dining — today</p>
+                <p class="script-tagline" id="heroQuote">“One cannot think well, love well, sleep well, if one has not dined well.”</p>
                 <p class="hero-copy">
                     Crafted like an heirloom recipe journal and engineered with Spring Boot, Hibernate JPA &amp; MySQL.
-                    Explore 840+ curated Indian kitchens across 8 iconic cities with instant GPS matching.
+                    Explore 840+ curated Indian kitchens near your live GPS location.
                 </p>
 
                 <div class="hero-search-row">
@@ -336,21 +334,40 @@
         </div>
     </footer>
 
-    <!-- Menu Modal -->
-    <div class="modal-backdrop" id="menuModal">
-        <div class="modal-card modal-large">
-            <button class="modal-close" onclick="closeModal('menuModal')">&times;</button>
-            <div id="menuModalHeader" class="menu-banner"></div>
-            <div class="menu-toolbar">
-                <h3>KITCHEN MENU</h3>
+    <!-- Full-Page Swiggy/Zomato Restaurant Detail View -->
+    <section class="restaurant-page hidden" id="restaurantPage">
+        <div class="container">
+            <div class="rest-page-top">
+                <button class="btn-orange-outline" style="padding:10px 22px;" onclick="closeRestaurantPage()">&larr; BACK TO KITCHENS</button>
+                <span class="eyebrow" id="restPageBreadcrumb">BITEBOX / KITCHENS</span>
+            </div>
+
+            <div class="rest-hero-card" id="restPageHero"></div>
+
+            <div class="deals-strip">
+                <div class="deal-pill"><strong>FLAT ₹120 OFF</strong><span>Use code <code>BITE120</code> above ₹299</span></div>
+                <div class="deal-pill"><strong>₹50 OFF PURE VEG</strong><span>Use code <code>VEG50</code> on veg orders</span></div>
+                <div class="deal-pill"><strong>FREE DELIVERY</strong><span>Auto-applied on orders ₹499+</span></div>
+            </div>
+
+            <div class="rest-menu-controls">
+                <input type="text" id="menuSearchInput" class="editorial-input" style="max-width:320px;" placeholder="Search dishes in this kitchen..." oninput="renderRestaurantMenu()">
+                <div class="cuisine-pills" id="menuCategoryTabs"></div>
                 <label class="veg-toggle">
                     <input type="checkbox" id="menuVegToggle" onchange="reloadCurrentMenu()">
                     <span class="veg-box"></span>
                     <span>VEG ONLY</span>
                 </label>
             </div>
+
             <div id="menuItemsContainer" class="menu-list"></div>
         </div>
+    </section>
+
+    <!-- Floating Bottom Cart Bar (Swiggy/Zomato Style) -->
+    <div class="floating-cart-bar hidden" id="floatingCartBar" onclick="openCartDrawer()">
+        <div id="floatingCartSummary">0 items | ₹0.00</div>
+        <span>VIEW BAG &amp; CHECKOUT &rarr;</span>
     </div>
 
     <!-- Slide-Over Cart & Coupon Checkout Drawer -->

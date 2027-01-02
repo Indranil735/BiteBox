@@ -9,11 +9,59 @@ const CITY_COORDS = {
     "Jaipur": [26.9124, 75.7873]
 };
 
-const FALLBACK_MENUS = [
-    { id: 1, itemName: "Signature Special Biryani", description: "Fragrant long-grain basmati rice slow-cooked with saffron & whole spices", category: "Biryani", price: 320, veg: false, bestseller: true, spice: "Medium Spice", kcal: "540 kcal", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
-    { id: 2, itemName: "Paneer Tikka Butter Masala", description: "Char-grilled cottage cheese simmered in creamy tomato makhani gravy", category: "North Indian", price: 280, veg: true, bestseller: true, spice: "Mild Spice", kcal: "460 kcal", imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" },
-    { id: 3, itemName: "Ghee Roast Masala Dosa", description: "Crisp golden dosa roasted in pure desi ghee with potato masala & chutneys", category: "South Indian", price: 140, veg: true, bestseller: false, spice: "Mild Spice", kcal: "340 kcal", imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
-    { id: 4, itemName: "Royal Gulab Jamun (2 Pcs)", description: "Warm khoya dumplings soaked in rose-cardamom sugar syrup", category: "Desserts", price: 90, veg: true, bestseller: false, spice: "Sweet", kcal: "260 kcal", imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+const HERO_QUOTES = [
+    "“One cannot think well, love well, sleep well, if one has not dined well.”",
+    "“Indian food is like classical music—every spice plays its own unforgettable note.”",
+    "“Good food is the foundation of genuine happiness—delivered warm to your door.”"
+];
+
+const BRAND_MENUS = {
+    "Paradise Biryani": [
+        { id: 101, itemName: "Hyderabadi Mutton Dum Biryani", description: "World-famous kacchi dum biryani with tender mutton, saffron & fried onions", category: "Biryani", price: 420, veg: false, bestseller: true, spice: "Medium Spice", kcal: "640 kcal", imageUrl: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=500&q=80" },
+        { id: 102, itemName: "Royal Chicken Dum Biryani", description: "Long-grain basmati rice layered with marinated chicken & mint", category: "Biryani", price: 340, veg: false, bestseller: true, spice: "Medium Spice", kcal: "560 kcal", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
+        { id: 103, itemName: "Hyderabadi Chicken 65", description: "Crispy curry-leaf tossed spicy chicken bites", category: "Starters", price: 290, veg: false, bestseller: false, spice: "Fiery", kcal: "390 kcal", imageUrl: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80" },
+        { id: 104, itemName: "Double Ka Meetha", description: "Warm Hyderabadi bread pudding soaked in saffron rabri & pistachios", category: "Desserts", price: 140, veg: true, bestseller: true, spice: "Sweet", kcal: "310 kcal", imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Meghana Foods": [
+        { id: 201, itemName: "Meghana Special Chicken Biryani", description: "Signature boneless spiced chicken layered with fragrant basmati rice", category: "Biryani", price: 340, veg: false, bestseller: true, spice: "Medium Spice", kcal: "580 kcal", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
+        { id: 202, itemName: "Paneer Biryani", description: "Char-grilled paneer cubes cooked with aromatic Andhra spices", category: "Biryani", price: 295, veg: true, bestseller: true, spice: "Medium Spice", kcal: "510 kcal", imageUrl: "https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=500&q=80" },
+        { id: 203, itemName: "Andhra Chilli Chicken", description: "Fiery Guntur chilli tossed boneless chicken starter", category: "Starters", price: 285, veg: false, bestseller: false, spice: "Fiery", kcal: "410 kcal", imageUrl: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Vidyarthi Bhavan": [
+        { id: 301, itemName: "Benne Masala Dosa", description: "Crisp golden dosa roasted in generous white butter with potato palya", category: "South Indian", price: 110, veg: true, bestseller: true, spice: "Mild Spice", kcal: "360 kcal", imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
+        { id: 302, itemName: "Rava Vada (2 Pcs)", description: "Crispy semolina lentil fritters with fresh coconut chutney", category: "South Indian", price: 80, veg: true, bestseller: false, spice: "Mild Spice", kcal: "240 kcal", imageUrl: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=500&q=80" },
+        { id: 303, itemName: "Madras Filter Coffee", description: "Traditional brass-tumbler decoction coffee with frothy milk", category: "Beverages", price: 45, veg: true, bestseller: true, spice: "Classic", kcal: "95 kcal", imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Karim's Kitchen": [
+        { id: 401, itemName: "Mutton Burra Kebab", description: "Charcoal-grilled lamb chops marinated in yogurt & royal Mughlai spices", category: "Mughlai", price: 460, veg: false, bestseller: true, spice: "Medium Spice", kcal: "520 kcal", imageUrl: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80" },
+        { id: 402, itemName: "Old Delhi Butter Chicken", description: "Tandoori chicken simmered in velvety tomato makhani gravy", category: "North Indian", price: 390, veg: false, bestseller: true, spice: "Mild Spice", kcal: "590 kcal", imageUrl: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=500&q=80" },
+        { id: 403, itemName: "Khamiri Roti (2 Pcs)", description: "Soft traditional leavened Mughlai flatbread", category: "Breads", price: 70, veg: true, bestseller: false, spice: "Classic", kcal: "210 kcal", imageUrl: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Truffles": [
+        { id: 501, itemName: "All American Cheese Burger", description: "Juicy grilled patty with cheddar melt, house sauce & fries", category: "Burgers", price: 290, veg: false, bestseller: true, spice: "Mild Spice", kcal: "620 kcal", imageUrl: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" },
+        { id: 502, itemName: "Peri Peri Cottage Cheese Burger", description: "Crispy herb-crusted paneer patty with spicy peri-peri mayo", category: "Burgers", price: 250, veg: true, bestseller: true, spice: "Medium Spice", kcal: "510 kcal", imageUrl: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" },
+        { id: 503, itemName: "Ferrero Rocher Thick Shake", description: "Rich Belgian chocolate & hazelnut milkshake", category: "Desserts", price: 210, veg: true, bestseller: false, spice: "Sweet", kcal: "420 kcal", imageUrl: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Naturals Ice Cream": [
+        { id: 601, itemName: "Tender Coconut Ice Cream", description: "Fresh malai tender coconut churned with pure cream & milk", category: "Desserts", price: 120, veg: true, bestseller: true, spice: "Sweet", kcal: "210 kcal", imageUrl: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80" },
+        { id: 602, itemName: "Sitaphal (Custard Apple) Scoop", description: "Seasonal Indian custard apple pulp folded into rich ice cream", category: "Desserts", price: 130, veg: true, bestseller: true, spice: "Sweet", kcal: "230 kcal", imageUrl: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Chai Point": [
+        { id: 701, itemName: "Adrak (Ginger) Chai Flask", description: "Freshly brewed Assam tea infused with crushed ginger & cardamom", category: "Beverages", price: 145, veg: true, bestseller: true, spice: "Classic", kcal: "140 kcal", imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" },
+        { id: 702, itemName: "Punjabi Samosa & Bun Maska", description: "Crisp spiced potato samosas paired with warm buttered bun maska", category: "Street Food", price: 130, veg: true, bestseller: true, spice: "Mild Spice", kcal: "340 kcal", imageUrl: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" }
+    ],
+    "Haldiram's": [
+        { id: 801, itemName: "Chole Bhature Platter", description: "Fluffy golden bhaturas served with Pindi chole & pickled onions", category: "North Indian", price: 195, veg: true, bestseller: true, spice: "Medium Spice", kcal: "520 kcal", imageUrl: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=500&q=80" },
+        { id: 802, itemName: "Raj Kachori Chaat", description: "Crispy giant kachori stuffed with curd, chutneys, sev & pomegranate", category: "Street Food", price: 155, veg: true, bestseller: true, spice: "Tangy", kcal: "330 kcal", imageUrl: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" },
+        { id: 803, itemName: "Kesar Rasmalai (2 Pcs)", description: "Soft cottage cheese discs soaked in saffron-pistachio milk", category: "Desserts", price: 120, veg: true, bestseller: false, spice: "Sweet", kcal: "260 kcal", imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
+    ]
+};
+
+const DEFAULT_INDIAN_MENU = [
+    { id: 901, itemName: "Signature Special Biryani", description: "Fragrant long-grain basmati rice slow-cooked with saffron & whole spices", category: "Biryani", price: 320, veg: false, bestseller: true, spice: "Medium Spice", kcal: "540 kcal", imageUrl: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=80" },
+    { id: 902, itemName: "Paneer Tikka Butter Masala", description: "Char-grilled cottage cheese simmered in creamy tomato makhani gravy", category: "North Indian", price: 280, veg: true, bestseller: true, spice: "Mild Spice", kcal: "460 kcal", imageUrl: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" },
+    { id: 903, itemName: "Ghee Roast Masala Dosa", description: "Crisp golden dosa roasted in pure desi ghee with potato masala", category: "South Indian", price: 140, veg: true, bestseller: false, spice: "Mild Spice", kcal: "340 kcal", imageUrl: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" },
+    { id: 904, itemName: "Royal Gulab Jamun (2 Pcs)", description: "Warm khoya dumplings soaked in rose-cardamom sugar syrup", category: "Desserts", price: 90, veg: true, bestseller: false, spice: "Sweet", kcal: "260 kcal", imageUrl: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=500&q=80" }
 ];
 
 const isStaticHost = () => location.hostname.includes("github.io") || location.protocol === "file:";
@@ -36,12 +84,21 @@ const state = {
     favorites: JSON.parse(localStorage.getItem("bitebox_favs") || "[]"),
     currentRestaurant: null,
     currentMenu: [],
+    menuCategory: "All",
+    selectedSizes: {}, // { menuItemId: "Regular" | "Large" | "Family" }
     cart: [],
     couponCode: "",
     user: null
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
+    let qIdx = 0;
+    setInterval(() => {
+        qIdx = (qIdx + 1) % HERO_QUOTES.length;
+        const el = document.getElementById("heroQuote");
+        if (el) el.textContent = HERO_QUOTES[qIdx];
+    }, 5500);
+
     if (isStaticHost()) {
         try {
             const res = await fetch("data/restaurants.json");
@@ -113,7 +170,7 @@ function detectUserLocation(manualClick) {
             state.selectedCity = nearest;
             document.getElementById("citySelect").value = nearest;
             loadRestaurants(true);
-            if (manualClick) showToast(`Location set to ${areaText}`);
+            if (manualClick) showToast(`Location detected: ${areaText}`);
         },
         () => {
             label.textContent = "ALL INDIA — 840+ INDIAN KITCHENS";
@@ -257,6 +314,7 @@ function renderRestaurants() {
     }).join("");
 }
 
+/* Full-Page Restaurant Detail View */
 async function openMenuModal(restaurantId) {
     if (isStaticHost()) {
         state.currentRestaurant = staticRestaurants.find((r) => r.id === restaurantId) || staticRestaurants[0];
@@ -264,59 +322,129 @@ async function openMenuModal(restaurantId) {
         const restRes = await fetch(`/api/restaurants/${restaurantId}`);
         state.currentRestaurant = await restRes.json();
     }
+
+    const r = state.currentRestaurant;
+    state.menuCategory = "All";
     document.getElementById("menuVegToggle").checked = false;
-    document.getElementById("menuModalHeader").innerHTML = `
-        <h2>${state.currentRestaurant.name}</h2>
-        <p>${state.currentRestaurant.cuisineType} &bull; ${state.currentRestaurant.address} &bull; ★ ${state.currentRestaurant.rating} &bull; ${state.currentRestaurant.deliveryTime} mins</p>
+    document.getElementById("menuSearchInput").value = "";
+    document.getElementById("restPageBreadcrumb").textContent = `BITEBOX / ${r.city.toUpperCase()} / ${r.name.toUpperCase()}`;
+
+    document.getElementById("restPageHero").innerHTML = `
+        <img class="rest-hero-photo" src="${r.imageUrl}" alt="${r.name}">
+        <div class="rest-hero-info">
+            <span class="eyebrow">${r.pureVeg ? "100% PURE VEG KITCHEN" : "CURATED INDIAN KITCHEN"}</span>
+            <h1>${r.name}</h1>
+            <p class="rest-hero-sub">${r.cuisineType} &bull; ${r.address}</p>
+            <div class="rest-hero-metrics">
+                <span>★ ${r.rating} (${(r.reviewCount || 1200).toLocaleString()}+ REVIEWS)</span>
+                <span>⏱ ${r.deliveryTime} MINS DELIVERY</span>
+                <span>₹${r.costForTwo} FOR TWO</span>
+                <span>📍 ${r.distanceKm || 2.1} KM AWAY</span>
+            </div>
+        </div>
     `;
+
+    document.querySelector(".hero").classList.add("hidden");
+    document.querySelector(".orange-band").classList.add("hidden");
+    document.getElementById("kitchens").classList.add("hidden");
+    document.getElementById("vision").classList.add("hidden");
+    document.getElementById("restaurantPage").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
     await reloadCurrentMenu();
-    document.getElementById("menuModal").classList.add("open");
+}
+
+function closeRestaurantPage() {
+    document.getElementById("restaurantPage").classList.add("hidden");
+    document.querySelector(".hero").classList.remove("hidden");
+    document.querySelector(".orange-band").classList.remove("hidden");
+    document.getElementById("kitchens").classList.remove("hidden");
+    document.getElementById("vision").classList.remove("hidden");
+}
+
+function getBrandMenu(restaurant) {
+    for (const [brand, items] of Object.entries(BRAND_MENUS)) {
+        if (restaurant.name.toLowerCase().includes(brand.toLowerCase())) {
+            return items;
+        }
+    }
+    return DEFAULT_INDIAN_MENU;
 }
 
 async function reloadCurrentMenu() {
     if (!state.currentRestaurant) return;
     const vegOnly = document.getElementById("menuVegToggle").checked;
-    let items = [];
-    if (!isStaticHost()) {
-        try {
-            const res = await fetch(`/api/restaurants/${state.currentRestaurant.id}/menu?vegOnly=${vegOnly}`);
-            items = await res.json();
-        } catch {}
-    }
-    if (!items || items.length === 0) {
-        items = vegOnly ? FALLBACK_MENUS.filter((m) => m.veg) : FALLBACK_MENUS;
-    }
+    let items = getBrandMenu(state.currentRestaurant);
+    if (vegOnly) items = items.filter((m) => m.veg);
     state.currentMenu = items;
-    renderMenuItems();
+
+    const cats = ["All", ...new Set(items.map((i) => i.category))];
+    document.getElementById("menuCategoryTabs").innerHTML = cats.map((c) => `
+        <button class="tag-pill ${state.menuCategory === c ? "active" : ""}" onclick="setMenuCategory('${c}')">${c.toUpperCase()}</button>
+    `).join("");
+
+    renderRestaurantMenu();
 }
 
-function renderMenuItems() {
+function setMenuCategory(cat) {
+    state.menuCategory = cat;
+    reloadCurrentMenu();
+}
+
+function renderRestaurantMenu() {
+    const q = (document.getElementById("menuSearchInput").value || "").trim().toLowerCase();
+    const list = state.currentMenu.filter((item) => {
+        const catOk = state.menuCategory === "All" || item.category === state.menuCategory;
+        const qOk = !q || item.itemName.toLowerCase().includes(q) || (item.description || "").toLowerCase().includes(q);
+        return catOk && qOk;
+    });
+
     const container = document.getElementById("menuItemsContainer");
-    container.innerHTML = state.currentMenu.map((item) => {
-        const inCart = state.cart.find((c) => c.menuItemId === item.id);
+    if (list.length === 0) {
+        container.innerHTML = `<p style="padding:24px;text-align:center;color:#333;">No dishes match your filter.</p>`;
+        return;
+    }
+
+    container.innerHTML = list.map((item) => {
+        const size = state.selectedSizes[item.id] || "Regular";
+        const extra = size === "Large" ? 60 : (size === "Family" ? 140 : 0);
+        const finalPrice = Number(item.price) + extra;
+        const cartKey = `${item.id}_${size}`;
+        const inCart = state.cart.find((c) => c.cartKey === cartKey);
         const qty = inCart ? inCart.quantity : 0;
+
         return `
         <div class="menu-item-card">
             <div>
                 <div class="dish-title">${item.veg ? "🟢" : "🔴"} ${item.itemName}</div>
-                <div class="dish-price">₹${Number(item.price).toFixed(2)}</div>
+                <div class="dish-price">₹${finalPrice.toFixed(2)}</div>
                 <div class="dish-desc">${item.description || ""}</div>
                 <div class="dish-tags">
                     <span class="micro-tag">${item.category}</span>
                     ${item.spice ? `<span class="micro-tag">${item.spice}</span>` : ""}
                     ${item.kcal ? `<span class="micro-tag">${item.kcal}</span>` : ""}
+                    <select class="size-select" onchange="changeDishSize(${item.id}, this.value)">
+                        <option value="Regular" ${size === "Regular" ? "selected" : ""}>Size: Regular</option>
+                        <option value="Large" ${size === "Large" ? "selected" : ""}>Size: Large (+₹60)</option>
+                        <option value="Family" ${size === "Family" ? "selected" : ""}>Size: Family (+₹140)</option>
+                    </select>
                 </div>
             </div>
             <div class="dish-action">
                 <img src="${item.imageUrl}" alt="${item.itemName}" loading="lazy">
                 ${qty === 0
                     ? `<button class="add-btn" onclick="addToCart(${item.id})">ADD</button>`
-                    : `<div class="stepper"><button onclick="updateQty(${item.id}, -1)">-</button><span>${qty}</span><button onclick="updateQty(${item.id}, 1)">+</button></div>`
+                    : `<div class="stepper"><button onclick="updateQty('${cartKey}', -1)">-</button><span>${qty}</span><button onclick="updateQty('${cartKey}', 1)">+</button></div>`
                 }
             </div>
         </div>
         `;
     }).join("");
+}
+
+function changeDishSize(itemId, size) {
+    state.selectedSizes[itemId] = size;
+    renderRestaurantMenu();
 }
 
 function addToCart(menuItemId) {
@@ -325,26 +453,41 @@ function addToCart(menuItemId) {
     if (state.cart.length > 0 && state.cart[0].restaurantId !== state.currentRestaurant.id) {
         state.cart = [];
     }
-    const existing = state.cart.find((c) => c.menuItemId === item.id);
+    const size = state.selectedSizes[item.id] || "Regular";
+    const extra = size === "Large" ? 60 : (size === "Family" ? 140 : 0);
+    const price = Number(item.price) + extra;
+    const cartKey = `${item.id}_${size}`;
+
+    const existing = state.cart.find((c) => c.cartKey === cartKey);
     if (existing) existing.quantity += 1;
-    else state.cart.push({ menuItemId: item.id, itemName: item.itemName, price: Number(item.price), veg: item.veg, restaurantId: state.currentRestaurant.id, restaurantName: state.currentRestaurant.name, quantity: 1 });
+    else state.cart.push({ cartKey, menuItemId: item.id, itemName: `${item.itemName} (${size})`, price, veg: item.veg, restaurantId: state.currentRestaurant.id, restaurantName: state.currentRestaurant.name, quantity: 1 });
     updateCartUI();
-    renderMenuItems();
-    showToast(`Added ${item.itemName} to bag`);
+    renderRestaurantMenu();
+    showToast(`Added ${item.itemName} (${size}) to bag`);
 }
 
-function updateQty(menuItemId, delta) {
-    const idx = state.cart.findIndex((c) => c.menuItemId === menuItemId);
+function updateQty(cartKey, delta) {
+    const idx = state.cart.findIndex((c) => c.cartKey === cartKey);
     if (idx === -1) return;
     state.cart[idx].quantity += delta;
     if (state.cart[idx].quantity <= 0) state.cart.splice(idx, 1);
     updateCartUI();
-    if (state.currentRestaurant) renderMenuItems();
+    if (state.currentRestaurant) renderRestaurantMenu();
     renderCartDrawer();
 }
 
 function updateCartUI() {
-    document.getElementById("cartCount").textContent = state.cart.reduce((s, i) => s + i.quantity, 0);
+    const count = state.cart.reduce((s, i) => s + i.quantity, 0);
+    const subtotal = state.cart.reduce((s, i) => s + i.price * i.quantity, 0);
+    document.getElementById("cartCount").textContent = count;
+
+    const bar = document.getElementById("floatingCartBar");
+    if (count > 0) {
+        bar.classList.remove("hidden");
+        document.getElementById("floatingCartSummary").textContent = `${count} ITEM${count > 1 ? "S" : ""} | ₹${subtotal.toFixed(2)}`;
+    } else {
+        bar.classList.add("hidden");
+    }
 }
 
 function openCartDrawer() {
@@ -386,14 +529,14 @@ function renderCartDrawer() {
     const deliveryFee = discountedSub >= 499 ? 0 : 35;
     const gst = +(discountedSub * 0.05).toFixed(2);
     const total = +(discountedSub + deliveryFee + gst).toFixed(2);
-    const defaultAddress = state.user ? `${state.user.address}, ${state.user.city}` : `Indiranagar, ${state.selectedCity === "All India" ? "Bengaluru" : state.selectedCity}`;
+    const defaultAddress = state.user ? `${state.user.address}, ${state.user.city}` : `${state.selectedCity === "All India" ? "Bengaluru" : state.selectedCity}`;
 
     body.innerHTML = `
         <div class="eyebrow">ORDERING FROM ${state.cart[0].restaurantName}</div>
         ${state.cart.map((c) => `
             <div class="cart-item-row">
                 <div><div style="font-weight:600;color:#234386;">${c.itemName}</div><div style="font-size:12px;color:#444;">₹${c.price.toFixed(2)} &times; ${c.quantity}</div></div>
-                <div class="stepper"><button onclick="updateQty(${c.menuItemId}, -1)">-</button><span>${c.quantity}</span><button onclick="updateQty(${c.menuItemId}, 1)">+</button></div>
+                <div class="stepper"><button onclick="updateQty('${c.cartKey}', -1)">-</button><span>${c.quantity}</span><button onclick="updateQty('${c.cartKey}', 1)">+</button></div>
             </div>
         `).join("")}
 
@@ -450,7 +593,6 @@ async function placeOrder() {
         state.couponCode = "";
         updateCartUI();
         closeCartDrawer();
-        closeModal("menuModal");
         showToast(`Order ${order.orderNumber} placed!`);
         openOrdersModal();
         return;
@@ -471,7 +613,6 @@ async function placeOrder() {
     state.couponCode = "";
     updateCartUI();
     closeCartDrawer();
-    closeModal("menuModal");
     showToast(`Order ${order.orderNumber} placed!`);
     openOrdersModal();
 }
