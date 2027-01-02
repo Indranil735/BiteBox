@@ -79,15 +79,21 @@ const state = {
     selectedCuisine: "All",
     searchQuery: "",
     pureVeg: false,
+    expressOnly: false,
     sortBy: "relevance",
     favOnly: false,
     favorites: JSON.parse(localStorage.getItem("bitebox_favs") || "[]"),
+    reviews: JSON.parse(localStorage.getItem("bitebox_reviews") || "{}"),
     currentRestaurant: null,
     currentMenu: [],
     menuCategory: "All",
-    selectedSizes: {}, // { menuItemId: "Regular" | "Large" | "Family" }
+    selectedSizes: {},
     cart: [],
     couponCode: "",
+    tipAmount: 0,
+    noCutlery: true,
+    deliverySlot: "Deliver Now (25-30 mins)",
+    cookingNote: "",
     user: null
 };
 
@@ -210,6 +216,12 @@ async function loadCities() {
     });
 }
 
+function toggleExpressFilter() {
+    state.expressOnly = !state.expressOnly;
+    document.getElementById("expressFilterBtn").classList.toggle("active", state.expressOnly);
+    renderRestaurants();
+}
+
 function toggleFavFilter() {
     state.favOnly = !state.favOnly;
     document.getElementById("favFilterBtn").classList.toggle("active", state.favOnly);
@@ -282,6 +294,7 @@ function renderRestaurants() {
 
     let list = state.restaurants;
     if (state.favOnly) list = list.filter((r) => state.favorites.includes(r.id));
+    if (state.expressOnly) list = list.filter((r) => r.deliveryTime <= 24);
 
     heading.textContent = state.selectedCity === "All India"
         ? "INDIAN KITCHENS"
@@ -352,6 +365,48 @@ async function openMenuModal(restaurantId) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     await reloadCurrentMenu();
+    renderRestaurantReviews();
+}
+
+function renderRestaurantReviews() {
+    const r = state.currentRestaurant;
+    if (!r) return;
+    const custom = state.reviews[r.id] || [];
+    const defaultReviews = [
+        { author: "Aarav M.", rating: 5, text: "Hot packaging, generous portions, and authentic spice balance. Delivered in 24 mins!" },
+        { author: "Sneha R.", rating: 4, text: "Loved the aroma and freshness. Definitely ordering again this weekend." }
+    ];
+    const all = [...custom, ...defaultReviews];
+
+    document.getElementById("restReviewsBox").innerHTML = `
+        <h3>VERIFIED DINER REVIEWS (${all.length})</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <input id="newReviewText" class="editorial-input" style="flex:1;min-width:220px;" placeholder="Share your experience with ${r.name}...">
+            <select id="newReviewStars" class="editorial-select">
+                <option value="5">★ 5.0</option>
+                <option value="4">★ 4.0</option>
+                <option value="3">★ 3.0</option>
+            </select>
+            <button class="btn-indigo-sm" onclick="submitReview(${r.id})">POST REVIEW</button>
+        </div>
+        ${all.map((rev) => `
+            <div class="review-item">
+                <strong>${rev.author}</strong> &bull; <span style="color:#ed7328;">${"★".repeat(rev.rating)}</span>
+                <p style="margin-top:3px;color:#333;">${rev.text}</p>
+            </div>
+        `).join("")}
+    `;
+}
+
+function submitReview(restId) {
+    const text = (document.getElementById("newReviewText").value || "").trim();
+    const rating = parseInt(document.getElementById("newReviewStars").value, 10) || 5;
+    if (!text) return showToast("Write a short review first");
+    if (!state.reviews[restId]) state.reviews[restId] = [];
+    state.reviews[restId].unshift({ author: state.user ? state.user.fullName : "Verified Diner", rating, text });
+    localStorage.setItem("bitebox_reviews", JSON.stringify(state.reviews));
+    renderRestaurantReviews();
+    showToast("Review published!");
 }
 
 function closeRestaurantPage() {
@@ -528,7 +583,7 @@ function renderCartDrawer() {
     const discountedSub = Math.max(0, subtotal - discount);
     const deliveryFee = discountedSub >= 499 ? 0 : 35;
     const gst = +(discountedSub * 0.05).toFixed(2);
-    const total = +(discountedSub + deliveryFee + gst).toFixed(2);
+    const total = +(discountedSub + deliveryFee + gst + state.tipAmount).toFixed(2);
     const defaultAddress = state.user ? `${state.user.address}, ${state.user.city}` : `${state.selectedCity === "All India" ? "Bengaluru" : state.selectedCity}`;
 
     body.innerHTML = `
@@ -545,6 +600,17 @@ function renderCartDrawer() {
                 <input id="couponInput" class="checkout-input" value="${state.couponCode}" placeholder="Coupon: BITE120 or VEG50">
                 <button class="btn-orange-outline" style="padding:8px 14px;" onclick="applyCoupon()">APPLY</button>
             </div>
+            <label class="eyebrow-sm" style="margin-bottom:6px;">TIP YOUR DELIVERY PARTNER</label>
+            <div class="tip-row">
+                ${[0, 10, 20, 30, 50].map((amt) => `
+                    <button class="tip-btn ${state.tipAmount === amt ? "active" : ""}" onclick="setTip(${amt})">${amt === 0 ? "No Tip" : "₹" + amt}</button>
+                `).join("")}
+            </div>
+            <label class="veg-toggle" style="margin:8px 0;">
+                <input type="checkbox" ${state.noCutlery ? "checked" : ""} onchange="state.noCutlery=this.checked">
+                <span class="veg-box"></span>
+                <span>🌱 ECO: DON'T SEND CUTLERY</span>
+            </label>
         </div>
 
         <div class="bill-box">
@@ -552,11 +618,18 @@ function renderCartDrawer() {
             ${discount > 0 ? `<div class="bill-row" style="color:#ed7328;font-weight:600;"><span>Promo (${state.couponCode})</span><span>-₹${discount.toFixed(2)}</span></div>` : ""}
             <div class="bill-row"><span>Delivery Fee</span><span>₹${deliveryFee.toFixed(2)}</span></div>
             <div class="bill-row"><span>GST (5%)</span><span>₹${gst.toFixed(2)}</span></div>
+            ${state.tipAmount > 0 ? `<div class="bill-row"><span>Partner Tip</span><span>₹${state.tipAmount.toFixed(2)}</span></div>` : ""}
             <div class="bill-row bill-total"><span>Total To Pay</span><span>₹${total.toFixed(2)}</span></div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
-            <input id="checkoutAddress" class="checkout-input" value="${defaultAddress}">
+            <input id="checkoutAddress" class="checkout-input" value="${defaultAddress}" placeholder="Delivery Address">
+            <input id="cookingNote" class="checkout-input" value="${state.cookingNote}" placeholder="Cooking instructions (e.g. less spicy, ring bell)" oninput="state.cookingNote=this.value">
+            <select id="deliverySlot" class="checkout-input" onchange="state.deliverySlot=this.value">
+                <option value="Deliver Now (25-30 mins)" ${state.deliverySlot.includes("Now") ? "selected" : ""}>⚡ Deliver Now (25-30 mins)</option>
+                <option value="Schedule Today Evening (7:30 PM)" ${state.deliverySlot.includes("Evening") ? "selected" : ""}>🕒 Schedule Today Evening (7:30 PM)</option>
+                <option value="Schedule Tomorrow Lunch (1:00 PM)" ${state.deliverySlot.includes("Lunch") ? "selected" : ""}>📅 Schedule Tomorrow Lunch (1:00 PM)</option>
+            </select>
             <select id="checkoutPayment" class="checkout-input">
                 <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
                 <option value="CARD">Credit / Debit Card</option>
@@ -565,6 +638,11 @@ function renderCartDrawer() {
             <button class="btn-indigo full" onclick="placeOrder()">PLACE ORDER &bull; ₹${total.toFixed(2)}</button>
         </div>
     `;
+}
+
+function setTip(amt) {
+    state.tipAmount = amt;
+    renderCartDrawer();
 }
 
 async function placeOrder() {
@@ -632,7 +710,8 @@ async function checkSession() {
 function updateAuthButton() {
     const btn = document.getElementById("authBtn");
     if (state.user) {
-        btn.textContent = `${state.user.fullName.split(" ")[0].toUpperCase()} (LOGOUT)`;
+        btn.textContent = `👤 ${state.user.fullName.split(" ")[0].toUpperCase()} ⎋`;
+        btn.title = "Click to sign out";
         btn.onclick = logout;
     } else {
         btn.textContent = "SIGN IN";
@@ -705,9 +784,17 @@ async function loadMyOrders() {
             <div class="order-head"><div><strong>${o.restaurant.name}</strong> &bull; ${o.orderNumber}</div><div><strong>₹${Number(o.totalAmount).toFixed(2)}</strong></div></div>
             <div style="font-size:13px;color:#333;">${o.items.map((i) => `${i.itemName} &times; ${i.quantity}`).join(", ")}</div>
             <div class="tracker">${stages.map((s, i) => `<div class="step ${i < idx ? "done" : (i === idx ? (o.status === "DELIVERED" ? "done" : "current") : "")}">${labels[i]}</div>`).join("")}</div>
-            ${o.status !== "DELIVERED" ? `<button class="btn-orange-outline" style="padding:8px 16px;" onclick="advanceOrder(${o.id})">SIMULATE NEXT STAGE &rarr;</button>` : `<span style="color:#2e7d32;font-weight:600;font-size:13px;">✓ Delivered</span>`}
+            ${o.status !== "DELIVERED"
+                ? `<button class="btn-orange-outline" style="padding:8px 16px;" onclick="advanceOrder(${o.id})">SIMULATE NEXT STAGE &rarr;</button>`
+                : `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span style="color:#2e7d32;font-weight:600;font-size:13px;">✓ Delivered</span><button class="btn-indigo-sm" onclick="reorder(${o.restaurant ? o.restaurant.id : 1})">↻ REORDER</button></div>`}
         </div>`;
     }).join("");
+}
+
+async function reorder(restaurantId) {
+    closeModal("ordersModal");
+    await openMenuModal(restaurantId);
+    showToast("Ready to reorder!");
 }
 
 async function advanceOrder(orderId) {

@@ -27,7 +27,7 @@
             </nav>
 
             <div class="nav-right">
-                <div class="locator-pill" title="Auto-detected GPS city">
+                <div class="locator-pill" title="Auto-detected GPS location">
                     <button class="gps-trigger" onclick="detectUserLocation(true)" aria-label="Detect GPS location">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#234386" stroke-width="2">
                             <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
@@ -35,18 +35,23 @@
                         </svg>
                     </button>
                     <select id="citySelect" aria-label="Select Indian City">
-                        <option value="All India">ALL INDIA (840)</option>
+                        <option value="All India">ALL INDIA</option>
                     </select>
                 </div>
 
                 <button class="nav-icon-pill" id="authBtn" onclick="openAuthModal()">SIGN IN</button>
-                <button class="btn-indigo-sm" onclick="openCartDrawer()">BAG (<span id="cartCount">0</span>)</button>
+                <button class="btn-indigo-sm" onclick="openCartDrawer()">
+                    <span>🛒 CART</span>
+                    <span class="cart-count-pill" id="cartCount">0</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section with Organic Flowing SVG Blob Divider (Cream Paper Canvas) -->
+    <!-- Hero Section with Real Food Background Photo + Cream Editorial Scrim -->
     <section class="hero">
+        <div class="hero-bg-photo" aria-hidden="true"></div>
+        <div class="hero-bg-scrim" aria-hidden="true"></div>
         <!-- Botanical Line-Art SVG Bleeding Off Edges -->
         <svg class="botanical-art hero-botanical-left" viewBox="0 0 220 320" fill="none" aria-hidden="true">
             <path d="M30 300 C40 210, 90 150, 140 60" stroke="#6aa8dc" stroke-width="1.4"/>
@@ -86,15 +91,12 @@
                     <path fill="#a2d3a6" d="M54.2,49.8C107.8,7.4,199.4,-8.9,268.2,26.1C337,61.1,383,147.4,361.8,221.6C340.6,295.8,252.2,357.9,169.3,341.2C86.4,324.5,9,229,4.2,148.2C-0.6,67.4,0.6,92.2,54.2,49.8Z"/>
                 </svg>
 
-                <!-- Featured Hero Dish Plate + Video Accent -->
+                <!-- Featured Hero Dish Plate + Realistic Biryani Photo -->
                 <div class="hero-plate-card">
-                    <video class="hero-plate-video" autoplay muted loop playsinline
-                           poster="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80">
-                        <source src="https://assets.mixkit.co/videos/preview/mixkit-preparing-food-in-a-pan-on-a-stove-43374-large.mp4" type="video/mp4">
-                    </video>
+                    <img class="hero-plate-video" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1000&q=85" alt="Hyderabadi Dum Biryani">
                     <div class="plate-caption">
-                        <span class="eyebrow-sm">SIGNATURE BATCH</span>
-                        <strong>Meghana Special Biryani &bull; ₹320</strong>
+                        <span class="eyebrow-sm">HYDERABADI DUM</span>
+                        <strong>Royal Dum Biryani &bull; ₹340</strong>
                     </div>
                 </div>
             </div>
@@ -251,6 +253,7 @@
                         <span class="veg-box"></span>
                         <span>PURE VEG</span>
                     </label>
+                    <button class="tag-pill" id="expressFilterBtn" onclick="toggleExpressFilter()">⚡ 22-MIN EXPRESS</button>
                     <button class="tag-pill" id="favFilterBtn" onclick="toggleFavFilter()">♥ SAVED</button>
                 </div>
             </div>
@@ -361,20 +364,23 @@
             </div>
 
             <div id="menuItemsContainer" class="menu-list"></div>
+
+            <!-- Zomato-Style Verified Reviews & Rate Kitchen -->
+            <div class="reviews-box" id="restReviewsBox"></div>
         </div>
     </section>
 
     <!-- Floating Bottom Cart Bar (Swiggy/Zomato Style) -->
     <div class="floating-cart-bar hidden" id="floatingCartBar" onclick="openCartDrawer()">
         <div id="floatingCartSummary">0 items | ₹0.00</div>
-        <span>VIEW BAG &amp; CHECKOUT &rarr;</span>
+        <span>VIEW CART &amp; CHECKOUT &rarr;</span>
     </div>
 
     <!-- Slide-Over Cart & Coupon Checkout Drawer -->
     <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCartDrawer()"></div>
     <aside class="cart-drawer" id="cartDrawer">
         <div class="drawer-header">
-            <h2>YOUR BITEBOX BAG</h2>
+            <h2>YOUR BITEBOX CART</h2>
             <button class="modal-close static" onclick="closeCartDrawer()">&times;</button>
         </div>
         <div id="cartBody" class="drawer-body"></div>
